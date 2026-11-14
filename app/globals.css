@@ -308,3 +308,396 @@
     height: auto !important;
   }
 }
+
+/* Custom accordions rendered in WordPress content. */
+.sca-accordion {
+  margin-block: 1rem 0.5rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.875rem;
+  background: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.04);
+  overflow-wrap: anywhere;
+  --sca-duration: 240ms;
+  --sca-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    border-color var(--sca-duration) var(--sca-easing),
+    box-shadow var(--sca-duration) var(--sca-easing);
+}
+
+.sca-accordion[open] {
+  border-color: hsl(var(--foreground) / 0.3);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.06);
+}
+
+.sca-accordion + .sca-accordion {
+  margin-block-start: 0.75rem;
+}
+
+.sca-accordion > .sca-accordion__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.75rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-radius: 0.8125rem;
+  color: inherit;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.5;
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--sca-duration) var(--sca-easing),
+    border-color var(--sca-duration) var(--sca-easing),
+    border-radius var(--sca-duration) var(--sca-easing);
+}
+
+:root:not(.dark) .sca-accordion > .sca-accordion__title {
+  color: hsl(var(--foreground) / 0.75);
+}
+
+.sca-accordion__title::-webkit-details-marker {
+  display: none;
+}
+
+.sca-accordion__title::marker {
+  content: "";
+}
+
+/* The whole header is the toggle; the chevron stays aligned on long titles. */
+.sca-accordion > .sca-accordion__title::after {
+  content: "";
+  flex: 0 0 0.5rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0 0.25rem 0 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.125rem) rotate(45deg);
+  transition: transform var(--sca-duration) var(--sca-easing);
+}
+
+.sca-accordion[open] > .sca-accordion__title {
+  border-bottom-color: hsl(var(--border));
+  border-radius: 0.8125rem 0.8125rem 0 0;
+  background: hsl(var(--muted));
+}
+
+.sca-accordion[open] > .sca-accordion__title::after {
+  transform: translateY(0.125rem) rotate(225deg);
+}
+
+@media (hover: hover) {
+  .sca-accordion > .sca-accordion__title:hover {
+    background: hsl(var(--muted));
+  }
+}
+
+.sca-accordion > .sca-accordion__title:focus-visible {
+  outline: 3px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+
+.sca-accordion > :not(summary) {
+  margin-inline: 1.25rem;
+  max-width: none;
+}
+
+.sca-accordion > :nth-child(2) {
+  margin-block-start: 1.25rem;
+}
+
+.sca-accordion > :last-child:not(summary) {
+  margin-block-end: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .sca-accordion > .sca-accordion__title {
+    padding: 0.875rem 1rem;
+  }
+
+  .sca-accordion > :not(summary) {
+    margin-inline: 1rem;
+  }
+}
+
+/* Animate the native content wrapper in supporting browsers. Keeping this
+   progressive preserves native details behavior in older browsers. */
+@supports (interpolate-size: allow-keywords) and
+  (transition-behavior: allow-discrete) {
+  .sca-accordion {
+    interpolate-size: allow-keywords;
+  }
+
+  .sca-accordion::details-content {
+    block-size: 0;
+    display: flow-root;
+    overflow: hidden;
+    transition:
+      block-size var(--sca-duration) var(--sca-easing),
+      content-visibility var(--sca-duration) allow-discrete;
+  }
+
+  .sca-accordion[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sca-accordion,
+  .sca-accordion > .sca-accordion__title,
+  .sca-accordion > .sca-accordion__title::after,
+  .sca-accordion::details-content {
+    transition: none;
+  }
+}
+/* // Hightlight effect from WP */
+.apsh-highlight {
+  --apsh-color: #f9e66b;
+  --apsh-duration: 850ms;
+  --apsh-delay: 0ms;
+
+  background-image: linear-gradient(var(--apsh-color), var(--apsh-color));
+
+  background-repeat: no-repeat;
+  background-size: 0% 78%;
+  background-position: left 90%;
+
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+
+  transition: background-size var(--apsh-duration)
+    cubic-bezier(0.22, 0.61, 0.36, 1) var(--apsh-delay);
+}
+
+/* Activated by JavaScript when scrolling */
+.apsh-highlight.apsh-is-active {
+  background-size: 100% 78%;
+}
+
+/* Color in dark mode */
+.dark .apsh-highlight {
+  --apsh-color: #8b6914 !important;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .apsh-highlight {
+    transition: none;
+  }
+}
+
+/* AP Modal Shortcodes — works in WordPress or in a headless frontend. */
+.ap-modal[hidden] {
+  display: none !important;
+}
+.ap-modal {
+  --ap-modal-bg: #fff;
+  --ap-modal-text: #1b2430;
+  --ap-modal-border: #d9dee7;
+  --ap-modal-close-hover: #edf0f4;
+  position: fixed;
+  z-index: 100000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  color: var(--ap-modal-text);
+}
+.ap-modal *,
+.ap-modal *::before,
+.ap-modal *::after {
+  box-sizing: border-box;
+}
+.ap-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(10 15 25 / 55%);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+.ap-modal__panel {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 580px);
+  max-height: min(85vh, calc(100vh - 40px), 900px);
+  max-height: min(85dvh, calc(100dvh - 40px), 900px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--ap-modal-border);
+  border-radius: 20px;
+  background: var(--ap-modal-bg);
+  color: var(--ap-modal-text);
+  box-shadow:
+    0 32px 90px rgb(0 0 0 / 24%),
+    0 8px 24px rgb(0 0 0 / 12%);
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+}
+.ap-modal--sm .ap-modal__panel {
+  width: min(100%, 400px);
+}
+.ap-modal--lg .ap-modal__panel {
+  width: min(100%, 900px);
+}
+.ap-modal__header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--ap-modal-border);
+  background: color-mix(
+    in srgb,
+    var(--ap-modal-bg) 94%,
+    var(--ap-modal-text) 6%
+  );
+}
+.ap-modal__title {
+  margin: 0;
+  padding-block: 5px;
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+  color: inherit;
+}
+.ap-modal__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-inline-end: -10px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ap-modal__close:hover {
+  background: var(--ap-modal-close-hover);
+}
+.ap-modal__close:focus-visible,
+.ap-modal-trigger:focus-visible {
+  outline: 3px solid #4b91fa;
+  outline-offset: 2px;
+}
+.ap-modal__body {
+  padding: 0 1rem 1.5rem 1rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  margin-top: -1rem;
+}
+.ap-modal__body :where(p, ul, ol) {
+  margin-block: 0 1rem;
+}
+.ap-modal__body :where(ul, ol) {
+  padding-inline-start: 1.5rem;
+}
+.ap-modal__body li + li {
+  margin-block-start: 0.625rem;
+}
+.ap-modal__body > :first-child {
+  margin-top: 0;
+}
+.ap-modal__body > :last-child {
+  margin-bottom: 0;
+}
+.ap-modal-trigger {
+  cursor: pointer;
+  color: #4b91fa;
+}
+body.ap-modal-is-open {
+  overflow: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  .ap-modal {
+    --ap-modal-bg: #1d232c;
+    --ap-modal-text: #f3f5f7;
+    --ap-modal-border: #444c58;
+    --ap-modal-close-hover: #323b48;
+  }
+}
+/* Apps with a manual dark-mode toggle can override system settings. */
+html.dark .ap-modal,
+html[data-theme="dark"] .ap-modal,
+body.dark .ap-modal {
+  --ap-modal-bg: #1d232c;
+  --ap-modal-text: #f3f5f7;
+  --ap-modal-border: #444c58;
+  --ap-modal-close-hover: #323b48;
+}
+html.light .ap-modal,
+html[data-theme="light"] .ap-modal,
+body.light .ap-modal {
+  --ap-modal-bg: #fff;
+  --ap-modal-text: #1b2430;
+  --ap-modal-border: #d9dee7;
+  --ap-modal-close-hover: #edf0f4;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ap-modal__close {
+    transition: background-color 160ms ease;
+  }
+  .ap-modal:not([hidden]) .ap-modal__backdrop {
+    animation: ap-modal-backdrop-enter 220ms ease-out;
+  }
+  .ap-modal:not([hidden]) .ap-modal__panel {
+    animation: ap-modal-enter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes ap-modal-backdrop-enter {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes ap-modal-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+/* Bias the dialog slightly upward while keeping small/short screens centered. */
+@media (min-width: 641px) and (min-height: 640px) {
+  .ap-modal {
+    padding: 24px 24px calc(24px + 6vh);
+    padding-bottom: calc(24px + 6dvh);
+  }
+  .ap-modal__panel {
+    max-height: min(82vh, calc(94vh - 48px), 900px);
+    max-height: min(82dvh, calc(94dvh - 48px), 900px);
+  }
+}
+@media (max-width: 480px) {
+  .ap-modal {
+    padding: 12px;
+  }
+  .ap-modal__header {
+    align-items: center;
+    padding: 10px 14px;
+  }
+  .ap-modal__body {
+    padding: 1rem 1rem 2rem 1rem;
+  }
+}

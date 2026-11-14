@@ -1,5 +1,5 @@
 import "./globals.css";
-
+import ScrollHighlight from "@/components/ScrollHighlightWP";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
@@ -9,6 +9,7 @@ import { siteConfig } from "@/site.config";
 import { cn } from "@/lib/utils";
 
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -49,10 +50,12 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <Nav />
+          <ScrollHighlight />
           {children}
           <Footer />
         </ThemeProvider>
         <Analytics />
+        <Script src="/ap-modal.js" strategy="afterInteractive" />
       </body>
     </html>
   );

@@ -131,7 +131,6 @@ export default function JobBoards() {
             .{/* <ApplicationChecklist /> */}
           </p>
         </header>
-
         <ul
           className="m-0 flex list-none flex-wrap gap-5 p-0"
           aria-label="Job boards"
