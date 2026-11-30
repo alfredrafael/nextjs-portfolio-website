@@ -3,7 +3,7 @@
 import Typewriter from "@/components/typewriter";
 import { useEffect, useState } from "react";
 
-export default function Hero() {
+export default function HeroVideo() {
   const [isMobile, setIsMobile] = useState(true);
 
   useEffect(() => {
