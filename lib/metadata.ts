@@ -1,6 +1,8 @@
 import { siteConfig } from "@/site.config";
 import type { Metadata } from "next";
 
+export const unindexedContentSlugs = new Set(["roman-history"]); // example of unindexed content slugs
+
 interface ContentMetadataOptions {
   title: string;
   description: string;
@@ -51,6 +53,9 @@ export function generateContentMetadata({
     title,
     description,
     alternates: { canonical: contentUrl },
+    ...(slug && unindexedContentSlugs.has(slug)
+      ? { robots: { index: false, follow: true } }
+      : {}),
     openGraph: {
       title,
       description,

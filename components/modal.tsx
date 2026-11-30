@@ -1,98 +1,49 @@
 "use client";
 
-import React, { useEffect } from "react";
+import type { ReactNode } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import CloseBtn from "./icons/closeBtn";
 import { Button } from "./ui/button";
 
 export default function Modal({
-  open,
-  onClose,
   children,
   title,
 }: {
-  open: boolean;
-  onClose: () => void;
-  children: React.ReactNode;
+  children: ReactNode;
   title: string;
 }) {
-  // Close modal on Escape key press
-  useEffect(() => {
-    if (!open) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" || e.key === "Esc") {
-        if (typeof onClose === "function") onClose();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [open, onClose]);
-
-  // Lock page scroll while modal is open
-  useEffect(() => {
-    if (!open) return;
-
-    const { overflow, paddingRight } = document.body.style;
-    const scrollBarWidth =
-      window.innerWidth - document.documentElement.clientWidth;
-
-    document.body.style.overflow = "hidden";
-    if (scrollBarWidth > 0) {
-      document.body.style.paddingRight = `${scrollBarWidth}px`;
-    }
-
-    return () => {
-      document.body.style.overflow = overflow;
-      document.body.style.paddingRight = paddingRight;
-    };
-  }, [open]);
-
   return (
-    // backdrop
-    <div
-      onClick={onClose}
-      className={`
-        fixed inset-0 flex justify-center items-center z-50 transition-colors
-        ${open ? "visible bg-black/40" : "invisible"}
-      `}
-    >
-      {/* modal */}
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className={`
-          relative bg-linear-to-b from-accent to-background rounded-xl shadow-2xl border border-accent-foreground/25
-          p-6 md:p-8 transition-all w-full mx-3 md:mx-0 md:max-w-xl
-          ${open ? "scale-100 opacity-100" : "scale-110 opacity-0"}
-          flex flex-col
-          max-h-[85vh] overflow-hidden
-        `}
-        style={{
-          boxShadow:
-            "0 8px 32px 0 rgba(31, 38, 135, 0.18), 0 1.5px 6px 0 rgba(60, 60, 60, 0.08)",
-        }}
+    <Dialog.Portal>
+      <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/40" />
+      <Dialog.Content
+        aria-modal="true"
+        aria-describedby={undefined}
+        className="fixed top-1/2 left-1/2 z-[60] flex max-h-[85dvh] w-[calc(100%_-_1.5rem)] max-w-xl -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border border-accent-foreground/25 bg-linear-to-b from-accent to-background p-6 shadow-2xl md:px-8 pt-4"
       >
-        <div className="flex justify-between mb-3 md:mt-2 mt-0.5">
-          <div className="font-serif text-lg md:text-xl text-accent-foreground -mt-3 md:-mt-6">
+        <div className="mb-3 flex items-start justify-between gap-4">
+          <Dialog.Title className="font-serif text-lg text-accent-foreground md:text-xl">
             {title}
-          </div>
-          <button
-            onClick={onClose}
-            className="absolute right-4 top-4 min-h-5 min-w-5 flex items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 transition"
-            aria-label="Close"
+          </Dialog.Title>
+          <Dialog.Close
+            aria-label="Close project details"
+            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
-            <CloseBtn className="cursor-pointer min-h-5 min-w-5" />
-          </button>
+            <span aria-hidden="true">
+              <CloseBtn className="size-5" />
+            </span>
+          </Dialog.Close>
         </div>
-        {/* <hr className="border-slate-200 mb-3" /> */}
-        <div className="text-accent-foreground leading-8 border-b pb-4 text-base flex-1 overflow-auto">
+        <div className="flex-1 overflow-auto border-b pb-4 text-base leading-8 text-accent-foreground">
           {children}
         </div>
-        <div className="mt-4 flex justify-end -mb-2 -mr-2 md:-mr-4 md:-mb-4">
-          <Button variant="outline" size="sm" onClick={onClose}>
-            Close
-          </Button>
+        <div className="mt-4 flex justify-end">
+          <Dialog.Close asChild>
+            <Button variant="outline" size="sm">
+              Close
+            </Button>
+          </Dialog.Close>
         </div>
-      </div>
-    </div>
+      </Dialog.Content>
+    </Dialog.Portal>
   );
 }

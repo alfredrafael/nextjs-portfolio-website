@@ -43,9 +43,9 @@ export function Nav({ className, children, id }: NavProps) {
         <Link
           className="flex items-center gap-4 transition-all hover:opacity-75"
           href="/"
+          aria-label={`${siteConfig.author_name} — Home`}
         >
           <Logo className="scale-200 iconBlue ml-3 sm:ml-0" />
-          <span className="sr-only">{siteConfig.author_name}</span>
         </Link>
 
         {children}

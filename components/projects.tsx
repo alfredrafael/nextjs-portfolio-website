@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { Section, Prose } from "@/components/craft";
 import { ExternalLink } from "lucide-react";
 import Modal from "@/components/modal";
@@ -151,50 +151,33 @@ const projectsData: Project[] = [
   },
 ];
 
-function ProjectCard({
-  title,
-  description,
-  imageUrl,
-  imageAlt = title,
-  onClick,
-  technologies,
-}: {
-  title: string;
-  description: string;
-  imageUrl: string;
-  imageAlt?: string;
-  onClick?: () => void;
-  technologies?: string[];
-}) {
+function ProjectCard({ title, imageUrl }: Project) {
   return (
-    <button
-      type="button"
-      aria-haspopup="dialog"
-      onClick={onClick}
-      className="group relative overflow-hidden rounded-lg text-left shadow-md transition-transform hover:scale-[1.02] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring border border-accent-foreground/25"
-    >
-      {/* Image */}
-      <div className="relative aspect-video w-full">
-        <Image
-          src={imageUrl || "/placeholder.svg"}
-          alt={imageAlt}
-          fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-        {/* Dark overlay gradient */}
-        <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/60 via-black/40 to-black/5" />
-      </div>
+    <Dialog.Trigger asChild>
+      <button
+        type="button"
+        className="group relative overflow-hidden rounded-lg text-left shadow-md transition-transform hover:scale-[1.02] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring border border-accent-foreground/25"
+      >
+        {/* Image */}
+        <div className="relative aspect-video w-full">
+          <Image
+            src={imageUrl || "/placeholder.svg"}
+            alt=""
+            fill
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          {/* Dark overlay gradient */}
+          <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/60 via-black/40 to-black/5" />
+        </div>
 
-      {/* Overlay text */}
-      <div className="absolute inset-x-0 bottom-0 p-6 text-foreground">
-        <h3 className="mb-2 text-xl font-bold leading-tight text-white">
-          {title}
-        </h3>
-        {/* <p className="text-sm leading-relaxed text-white text-pretty">
-          {description}
-        </p> */}
-      </div>
-    </button>
+        {/* Overlay text */}
+        <div className="absolute inset-x-0 bottom-0 p-6 text-foreground">
+          <h3 className="mb-2 text-xl font-bold leading-tight text-white">
+            {title}
+          </h3>
+        </div>
+      </button>
+    </Dialog.Trigger>
   );
 }
 
@@ -210,32 +193,27 @@ function ProjectModalContent({ project }: { project: Project }) {
           className="object-cover"
         />
       </div>
-      <div className="flex -mt-6 justify-between pr-2 mb-4">
-        <div className="min-h-16">
-          <div className="flex flex-wrap gap-2 mt-3">
-            {project.technologies &&
-              project.technologies.map((tech) => (
-                <div
-                  key={tech}
-                  className="rounded-full bg-primary/10 text-primary px-3 py-1 text-xs font-semibold hover:bg-primary/20"
-                >
-                  {tech}
-                </div>
-              ))}
-          </div>
-        </div>
-        <div className="flex flex-col md:flex-row md:items-center gap-2 shrink-0 md:-mt-7">
-          <a
-            className="font-medium textBlue flex items-center"
-            href={project.details.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+      <div className="flex flex-wrap gap-2">
+        {project.technologies?.map((tech) => (
+          <span
+            key={tech}
+            className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary"
           >
-            <span className="mt-1">Live Url</span> &nbsp;
-            <ExternalLink className="-mr-1.5" />
-          </a>
-        </div>
+            {tech}
+          </span>
+        ))}
       </div>
+      {project.details.liveUrl && (
+        <a
+          className="inline-flex items-center gap-2 font-medium textBlue"
+          href={project.details.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View the {project.title} website
+          <ExternalLink aria-hidden="true" className="size-4 shrink-0" />
+        </a>
+      )}
 
       {/* Full Description */}
       <div>
@@ -250,20 +228,6 @@ function ProjectModalContent({ project }: { project: Project }) {
   );
 }
 export default function Projects() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-
-  const handleProjectClick = (project: Project) => {
-    setSelectedProject(project);
-    setIsModalOpen(true);
-  };
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
-    // Optional: delay clearing selectedProject for smoother animation
-    setTimeout(() => setSelectedProject(null), 200);
-  };
-
   return (
     <Section className="px-6 max-w-6xl mx-auto" id="projects">
       <Prose className="pb-8 text-center">
@@ -271,26 +235,14 @@ export default function Projects() {
       </Prose>
       <div className="grid md:grid-cols-3 gap-4 mt-6 mb-18">
         {projectsData.map((project) => (
-          <ProjectCard
-            key={project.id}
-            title={project.title}
-            description={project.description}
-            imageUrl={project.imageUrl}
-            imageAlt={project.imageAlt}
-            onClick={() => handleProjectClick(project)}
-            technologies={project.technologies}
-          />
+          <Dialog.Root key={project.id}>
+            <ProjectCard {...project} />
+            <Modal title={project.title}>
+              <ProjectModalContent project={project} />
+            </Modal>
+          </Dialog.Root>
         ))}
       </div>
-
-      {/* Modal */}
-      <Modal
-        open={isModalOpen}
-        onClose={handleCloseModal}
-        title={selectedProject?.title || ""}
-      >
-        {selectedProject && <ProjectModalContent project={selectedProject} />}
-      </Modal>
     </Section>
   );
 }
