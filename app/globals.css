@@ -89,6 +89,44 @@
   }
 }
 
+@utility modal-scrollbar {
+  scrollbar-gutter: stable;
+
+  @media (forced-colors: none) {
+    --modal-scrollbar-thumb: color-mix(
+      in srgb,
+      hsl(var(--foreground)) 65%,
+      hsl(var(--background))
+    );
+    --modal-scrollbar-track: hsl(var(--muted));
+    scrollbar-color: var(--modal-scrollbar-thumb) var(--modal-scrollbar-track);
+
+    @supports selector(::-webkit-scrollbar) {
+      scrollbar-color: auto;
+
+      &::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: var(--modal-scrollbar-track);
+        border-radius: 9999px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: var(--modal-scrollbar-thumb);
+        border: 2px solid var(--modal-scrollbar-track);
+        border-radius: 9999px;
+      }
+
+      &::-webkit-scrollbar-thumb:hover {
+        background: hsl(var(--foreground));
+      }
+    }
+  }
+}
+
 @utility no-scrollbar {
   /* Hide scrollbar for Chrome, Safari and Opera */
   &::-webkit-scrollbar {

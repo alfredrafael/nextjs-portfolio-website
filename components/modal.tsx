@@ -33,7 +33,7 @@ export default function Modal({
             </span>
           </Dialog.Close>
         </div>
-        <div className="flex-1 overflow-auto border-b pb-4 text-base leading-8 text-accent-foreground">
+        <div className="modal-scrollbar flex-1 overflow-auto border-b pr-2 pb-4 text-base leading-8 text-accent-foreground">
           {children}
         </div>
         <div className="mt-4 flex justify-end">
