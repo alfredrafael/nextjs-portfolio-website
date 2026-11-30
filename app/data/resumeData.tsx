@@ -1,40 +1,6 @@
 export const experienceData = [
   {
-    period: "2020 — Present",
-    title: "WordPress Developer",
-    company: "Massachusetts Institute of Technology (MIT)",
-    companyUrl: "#",
-    description: (
-      <>
-        <ul className="leading-relaxed resume-duties-list">
-          <li>
-            Develop and modernize interfaces across a portfolio of more than 30
-            WordPress websites using HTML5, CSS3 and JavaScript.
-          </li>
-          <li>
-            Maintain responsive, cross-browser experiences while supporting WCAG
-            2.1 and Section 508 accessibility requirements.
-          </li>
-          <li>
-            Diagnose WordPress, frontend and content management issues across
-            independently managed websites and implement sustainable solutions
-            for administrators.
-          </li>
-          <li>
-            Translate nontechnical requirements into practical technical
-            solutions, documentation and individualized administrator training.
-          </li>
-          <li>
-            Support content administrators with WordPress workflows,
-            troubleshooting and site-specific functionality.
-          </li>
-        </ul>
-      </>
-    ),
-    technologies: ["WordPress", "ACF", "Sketch"],
-  },
-  {
-    period: "2022 — 2026",
+    period: "Apr 2022 — Oct 2026",
     title: "Front-End Software Engineer",
     company: "Trane Technologies",
     companyUrl: "https://trane.com/residential",
@@ -43,7 +9,8 @@ export const experienceData = [
         <ul className="leading-relaxed resume-duties-list">
           <li>
             Built reusable customer-facing components using React, Next.js and
-            TypeScript within a headless CMS architecture.
+            TypeScript, following shared component-library patterns in an
+            enterprise monorepo with a headless CMS.
           </li>
           <li>
             Contributed to a multi-step warranty application, implementing
@@ -69,6 +36,10 @@ export const experienceData = [
             practices.
           </li>
           <li>
+            Used Jest to maintain component and workflow tests, reviewed pull
+            requests, and supported production deployments.
+          </li>
+          <li>
             Collaborated with product managers, designers, publishers, SEO
             specialists and backend engineers using Jira, Git and Figma.
           </li>
@@ -78,7 +49,42 @@ export const experienceData = [
     technologies: ["React", "TypeScript", "Next.js", "GraphQL", "Tailwind CSS"],
   },
   {
-    period: "2020 — 2021",
+    period: "Nov 2020 — Present",
+    title: "WordPress Developer",
+    company: "Massachusetts Institute of Technology (MIT)",
+    companyUrl: "#",
+    description: (
+      <>
+        <ul className="leading-relaxed resume-duties-list">
+          <li>
+            Develop and modernize interfaces across a portfolio of more than 30
+            WordPress websites using HTML5, CSS3 and JavaScript.
+          </li>
+          <li>
+            Maintain responsive, cross-browser experiences while supporting WCAG
+            2.1 and Section 508 accessibility requirements.
+          </li>
+          <li>
+            Diagnose WordPress, frontend and content management issues across
+            independently managed websites and implement sustainable solutions
+            for administrators.
+          </li>
+          <li>
+            Translate nontechnical requirements into practical technical
+            solutions, documentation and individualized administrator training.
+          </li>
+          <li>
+            Build reusable WordPress functionality with custom post types,
+            taxonomies, Advanced Custom Fields, shortcodes, REST API
+            integrations, and custom plugins.
+          </li>
+        </ul>
+      </>
+    ),
+    technologies: ["WordPress", "ACF", "JavaScript", "PHP"],
+  },
+  {
+    period: "Oct 2020 — Nov 2021",
     title: "Software Developer II",
     company: "Merrill Lynch",
     companyUrl: "#",
@@ -104,7 +110,7 @@ export const experienceData = [
     technologies: ["HTML", "CSS", "JavaScript"],
   },
   {
-    period: "2019 — 2020",
+    period: "Dec 2019 — Jun 2020",
     title: "Front End Developer",
     company: "Softworld Consulting & Solutions",
     companyUrl: "#",
@@ -131,7 +137,7 @@ export const experienceData = [
     technologies: ["HTML", "CSS", "JavaScript", "jQuery", "JSON"],
   },
   {
-    period: "2019",
+    period: "Aug 2019 — Dec 2019",
     title: "Software Developer",
     company: "Commonwealth Financial",
     companyUrl: "#",
@@ -161,20 +167,30 @@ export const experienceData = [
 ];
 export const educationData = [
   {
-    degree: "Web Development",
-    school: "Antioch University, LA",
-    schoolUrl: "https://www.antioch.edu/los-angeles/",
-    period: "2016 — 2017",
-    description:
-      "Accelerated Software Development Program. Focused on full-stack web development with MERN stack.",
+    degree: "Software Engineering Immersive",
+    school: "General Assembly, Boston, MA",
+    schoolUrl: "https://generalassemb.ly/",
+    period: "2018",
   },
   {
-    degree: "Master of Education",
-    school: "University of Oulu, Finland",
+    degree: "Certificate in Web Development",
+    school: "Antioch University, Los Angeles, CA",
+    schoolUrl: "https://www.antioch.edu/los-angeles/",
+    period: "2017",
+  },
+  {
+    degree: "Master of Arts (Education)",
+    school: "University of Oulu, Oulu, Finland",
     schoolUrl: "https://www.oulu.fi/en",
-    period: "2011 — 2013",
+    period: "2013",
     description:
-      "Education & Globalization Program. Thesis on History Education and Digital Learning Tools.",
+      "Education and Globalisation programme. Thesis on history education and digital learning tools.",
+  },
+  {
+    degree: "B.A. in School Health Education",
+    school: "Inter American University, Cabo Rojo, PR",
+    schoolUrl: undefined,
+    period: "2010",
   },
 ];
 export const certificationsData = [
@@ -184,20 +200,52 @@ export const certificationsData = [
 ];
 export const skillsData = [
   {
-    title: "Languages",
-    skills: ["TypeScript", "JavaScript"],
+    title: "Frontend",
+    skills: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+      "Bootstrap",
+      "jQuery",
+      "styled-components",
+    ],
   },
   {
-    title: "Frameworks",
-    skills: ["React.js", "Next.js", "jQuery", "GraphQL"],
+    title: "Architecture & Integration",
+    skills: [
+      "Reusable component architecture",
+      "React Context",
+      "REST APIs",
+      "GraphQL",
+      "JSON",
+    ],
   },
   {
-    title: "Style & Design",
-    skills: ["CSS", "Tailwind CSS", "Styled Components", "Sketch", "Bootstrap"],
+    title: "Content Management",
+    skills: [
+      "Headless WordPress",
+      "Advanced Custom Fields",
+      "Custom post types",
+      "Custom plugins",
+    ],
   },
   {
-    title: "Tools & Platforms",
-    skills: ["Git", "Vercel", "Figma", "Jira", "WordPress"],
+    title: "Accessibility",
+    skills: [
+      "WCAG 2.1",
+      "Section 508",
+      "Semantic HTML",
+      "Keyboard accessibility",
+      "Responsive design",
+    ],
+  },
+  {
+    title: "Testing, Design & Delivery",
+    skills: ["Jest", "Storybook", "Git", "Docker", "CI/CD", "Vercel", "Figma", "Sketch"],
   },
 ];
 export const testimonialsData = [

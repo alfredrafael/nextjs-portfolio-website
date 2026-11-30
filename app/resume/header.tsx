@@ -9,8 +9,8 @@ export function Header() {
             Alfredo R. Pabon
           </h1>
           <h2 className="mt-3 text-lg font-medium tracking-tight textBlue sm:text-xl">
-            FRONT-END & HEADLESS CMS DEVELOPER{" "}
-            <br className="hidden sm:inline" /> REACT, NEXT.JS & WORDPRESS
+            FRONT-END SOFTWARE ENGINEER{" "}
+            <br className="hidden sm:inline" /> REACT, TYPESCRIPT & NEXT.JS
           </h2>
         </div>
       </div>
@@ -18,9 +18,9 @@ export function Header() {
       <br />
       <div className="space-y-4 text-base text-foreground md:leading-8 pr-4">
         <p>
-          Front-End Software Engineer with experience building production-grade
-          React and Next.js applications in enterprise, headless CMS, and
-          design-driven environments.{" "}
+          Front-End Software Engineer with seven years of experience building
+          accessible web applications and reusable components with React,
+          TypeScript, and Next.js.
         </p>
         <p className="hidden md:block">
           I specialize in reusable component architecture, accessibility-first

@@ -25,7 +25,7 @@ export const contactData = [
   {
     icon: LinkedinLucide,
     label: "LinkedIn",
-    value: "www.Linkedin/Alfredo-Rafael",
+    value: "Linkedin/in/Alfredo-Rafael",
     href: "https://www.linkedin.com/in/alfredo-rafael/",
   },
   //   {

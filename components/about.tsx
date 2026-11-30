@@ -12,26 +12,24 @@ export default function About() {
         <section className="about-section">
           <Image
             src="https://www.alfredorafael.com/wp-content/uploads/2023/12/Alfredo-picture.png"
-            alt="Alfredo Rafael - Web Developer"
+            alt="Alfredo R. Pabon - Web Developer"
             width={200}
             height={200}
             className="circle-image w-38! h-38! sm:w-40! sm:h-40! md:w-48! md:h-48! lg:w-52! lg:h-52!"
           />
           <p>
-            Front-End Software Engineer with a strong foundation in modern
-            JavaScript frameworks and a growing focus on application
-            architecture and scalable systems. I design and implement robust UI
-            layers using React, Next.js, and TypeScript within headless and
-            API-driven ecosystems, emphasizing accessibility, performance, and
-            long-term maintainability.{" "}
+            Front-End Software Engineer with experience building scalable
+            frontend systems and reusable component architecture. I build
+            accessible interfaces with React, Next.js, and TypeScript for
+            headless CMS and API-driven applications. I also use automated tests
+            to catch regressions in shared components and customer workflows.
           </p>
           <p className="hidden md:block">
-            My experience spans enterprise organizations such as Trane
-            Technologies, MIT, and Merrill Lynch, where I collaborate
-            cross-functionally to translate complex requirements into reliable
-            digital products. I am eager to contribute to innovative projects
-            that prioritize user-centric design and cutting-edge web
-            technologies.
+            At Trane Technologies, MIT, and Merrill Lynch, I worked with
+            designers, engineers, and content teams to turn complex
+            requirements into reliable web experiences. I’ve also built
+            WordPress publishing tools that help editors manage content
+            independently.
           </p>
         </section>
       </Prose>

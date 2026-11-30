@@ -8,10 +8,10 @@ import { siteConfig } from "@/site.config";
 
 const thumbnail = {
   url: "https://www.alfredorafael.com/wp-content/uploads/2026/01/pexels-nimlo-4509131-scaled.jpg",
-  alt: "Get in touch with Alfredo Rafael",
+  alt: "Get in touch with Alfredo R. Pabon",
 };
 
-const title = "Get in Touch | Alfredo Rafael";
+const title = "Get in Touch | Alfredo R. Pabon";
 const description =
   "I'm available for freelance projects and other opportunities. Reach out to discuss how we can collaborate!";
 

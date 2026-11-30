@@ -22,7 +22,7 @@ import Projects from "@/components/projects";
 
 const thumbnail = {
   url: "https://www.alfredorafael.com/wp-content/uploads/2020/08/P1000149-scaled.jpg",
-  alt: "Alfredo Rafael portfolio hero",
+  alt: "Alfredo R. Pabon portfolio hero",
 };
 
 export const metadata: Metadata = {

@@ -34,7 +34,7 @@ const projectsData: Project[] = [
     imageUrl:
       "https://www.alfredorafael.com/wp-content/uploads/2026/01/TRN-Project.png",
     fullDescription:
-      "As a software engineer at Trane Technologies, I work with a team of designers and developers coding stateful and stateless components using TypeScript and Next.js. We use TailwindCSS in a headless CMS environment powered by WordPress. We also leverage tools such as GIT, JIRA, and Figma, among many others.",
+      "At Trane Technologies, I built reusable React and Next.js components for Trane Residential using TypeScript and Tailwind CSS. I contributed to a multistep warranty application, implementing shared form state, validation, and API-backed customer workflows.",
     details: {
       liveUrl: "https://trane.com/residential",
       github: "Private Repository",
@@ -60,7 +60,7 @@ const projectsData: Project[] = [
     imageUrl:
       "https://www.alfredorafael.com/wp-content/uploads/2026/01/AMS-Project2.png",
     fullDescription:
-      "As a software engineer at Trane Technologies, I work with a team of designers and developers coding stateful and stateless components using TypeScript and Next.js. We use TailwindCSS in a headless CMS environment powered by WordPress. We also leverage tools such as GIT, JIRA, and Figma, among many others.",
+      "I contributed frontend components to American Standard Air while working at Trane Technologies. I also supported the headless WordPress publishing workflow, using Advanced Custom Fields and customized admin interfaces to help content and SEO teams manage site content.",
     details: {
       liveUrl: "https://www.americanstandardair.com/",
       github: "1,200 sq ft",
@@ -82,28 +82,28 @@ const projectsData: Project[] = [
     imageUrl:
       "https://www.alfredorafael.com/wp-content/uploads/2026/01/MIT-Project.png",
     fullDescription:
-      "At MIT's department of Chemical Engineering I code, redesign, and update 30+ webpages within MIT's Department of Chemical Engineering. Wordpress allows staff and faculty to edit their website's  thru a wysiwyg editor. In addition to HTML/CSS, I create/modify logos with Sketch, and use Wordpress plugins to enhance user experience.",
+      "I develop and modernize interfaces across more than 30 WordPress websites for MIT’s Department of Chemical Engineering. I use HTML, CSS, and JavaScript to maintain responsive, cross-browser experiences and support WCAG 2.1 and Section 508 accessibility requirements. I also troubleshoot site issues and provide documentation and training for WordPress administrators.",
     details: {
       liveUrl: "https://cheme.mit.edu/",
       github: "Private Repository",
       type: "Part-time Work",
     },
-    technologies: ["WordPress", "HTML", "CSS", "PHP"],
+    technologies: ["WordPress", "HTML", "CSS", "JavaScript"],
   },
   {
     id: "REL",
     title: "Relata US",
     description: "Dunedin, Florida",
     imageUrl:
-      "https://www.alfredorafael.com/wp-content/uploads/2026/01/REL-Project.png",
+      "https://www.alfredorafael.com/wp-content/uploads/2026/11/Relata-Thumbnail.png",
     fullDescription:
-      "I developed this web-application with Next.js and Email-js for its contact funcionality. Relata is a digital media and marketing agency aimed at building peace and understanding, promoting dialogue, and interconnectedness for nonprofits, NGOs, labor organizations, as well as houses of worship, small businesses and entrepreneurs.",
+      "I built Relata’s marketing website with Next.js, TypeScript, and Tailwind CSS. The site introduces the agency’s digital communications and creative services, presents the team, and uses EmailJS to handle inquiries.",
     details: {
-      liveUrl: "https://relata-us.netlify.app/",
+      liveUrl: "https://relata.us/",
       github: "",
       type: "Residential",
     },
-    technologies: ["Next.js", "EmailJS"],
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "EmailJS"],
   },
   {
     id: "ML",
@@ -112,7 +112,7 @@ const projectsData: Project[] = [
     imageUrl:
       "https://www.alfredorafael.com/wp-content/uploads/2026/01/ML-Project2.png",
     fullDescription:
-      "At Merrill Lynch of Bank of America I developed webpages using HTML5, vanilla CSS, vanilla-JS and jQuery. When I am was coding + assisting the creation of new landing pages, I was updating time-sensitive content with the company's CMS, and keeping track of multiple updates using Jira's Kanban board accross several business owners, coworkers and other stakeholders.",
+      "At Merrill Lynch, I translated UX designs into responsive landing pages using HTML, CSS, JavaScript, and jQuery. I maintained time-sensitive content for internal and client-facing financial applications in Documentum CMS and coordinated releases with design, development, and business stakeholders.",
     details: {
       liveUrl: "https://www.merrilledge.com/education-savings/529",
       github: "",

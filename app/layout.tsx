@@ -17,9 +17,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Alfredo Rafael - Software Engineer",
+  title: "Alfredo R. Pabon - Software Engineer",
   description:
-    "Portfolio website of Alfredo Rafael; software engineer specializing in web development and accessibility.",
+    "Portfolio website of Alfredo R. Pabon; software engineer specializing in web development and accessibility.",
   metadataBase: new URL(siteConfig.site_domain),
   alternates: {
     canonical: "/",

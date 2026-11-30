@@ -23,23 +23,29 @@ export function Education() {
                 </header>
                 <div className="z-10 sm:col-span-6">
                   <h3 className="font-medium leading-snug text-foreground">
-                    <a
-                      href={edu.schoolUrl}
-                      className="group/link inline-flex items-baseline text-base font-medium leading-tight text-foreground hover:text-primary focus-visible:text-primary"
-                      target="_blank"
-                      rel="noreferrer noopener"
-                    >
-                      <span className="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block" />
-                      <span>
-                        {edu.degree}
-                        <ExternalLink className="ml-1 inline-block h-4 w-4 shrink-0 translate-y-px transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-focus-visible/link:-translate-y-1 group-focus-visible/link:translate-x-1 motion-reduce:transition-none" />
-                      </span>
-                    </a>
+                    {edu.schoolUrl ? (
+                      <a
+                        href={edu.schoolUrl}
+                        className="group/link inline-flex items-baseline text-base font-medium leading-tight text-foreground hover:text-primary focus-visible:text-primary"
+                        target="_blank"
+                        rel="noreferrer noopener"
+                      >
+                        <span className="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block" />
+                        <span>
+                          {edu.degree}
+                          <ExternalLink className="ml-1 inline-block h-4 w-4 shrink-0 translate-y-px transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-focus-visible/link:-translate-y-1 group-focus-visible/link:translate-x-1 motion-reduce:transition-none" />
+                        </span>
+                      </a>
+                    ) : (
+                      edu.degree
+                    )}
                   </h3>
                   <p className="text-sm text-muted-foreground">{edu.school}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {edu.description}
-                  </p>
+                  {edu.description && (
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {edu.description}
+                    </p>
+                  )}
                 </div>
               </div>
             </li>

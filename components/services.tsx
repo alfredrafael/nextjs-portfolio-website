@@ -40,8 +40,8 @@ export default function Services() {
         <div className="flex-1 md:border-r md:border-l">
           <Service
             icon={<SEOIcon />}
-            title="SEO Performant Sites"
-            description="Implement Search Engine Optimization (SEO) so that your site ranks well and users can find you, without ongoing fees."
+            title="Technical SEO & Performance"
+            description="Improve crawlability and page performance through semantic markup, metadata, and Core Web Vitals audits."
           />
         </div>
         <div className="flex-1">
