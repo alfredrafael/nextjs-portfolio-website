@@ -82,7 +82,7 @@ export function ContactForm() {
   };
 
   return (
-    <div className="rounded-lg bg-accent border p-8 shadow-sm lg:p-10 my-2">
+    <div className="rounded-lg soft-blue-gradient border p-8 shadow-sm lg:p-10 my-2">
       <div className="mb-8">
         <h2 className="text-balance text-3xl font-bold tracking-tight text-card-foreground">
           {"Send a message"}
@@ -92,7 +92,10 @@ export function ContactForm() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form
+        onSubmit={handleSubmit}
+        className="space-y-6 [--color-ring:#2a27b8] dark:[--color-ring:var(--color-indigo-300)]"
+      >
         <div className="grid gap-6 md:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="userFirstName">{"First name"}</Label>

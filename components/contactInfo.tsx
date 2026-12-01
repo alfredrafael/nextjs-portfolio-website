@@ -11,7 +11,7 @@ export default function ContactInfo() {
           const Icon = detail.icon;
           const content = (
             <div className="flex gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg soft-blue-gradient">
                 <Icon className="h-5 w-5 text-primary" />
               </div>
               <div className="flex-1">

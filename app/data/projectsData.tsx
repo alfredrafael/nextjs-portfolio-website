@@ -21,7 +21,7 @@ export const projectsData: Project[] = [
     imageUrl:
       "https://www.alfredorafael.com/wp-content/uploads/2026/01/TRN-Project.png",
     fullDescription:
-      "At Trane Technologies, I built reusable React and Next.js components for Trane Residential using TypeScript and Tailwind CSS. I contributed to a multistep warranty application, implementing shared form state, validation, and API-backed customer workflows.",
+      "At Trane Technologies, I built reusable React and Next.js components using TypeScript and Tailwind CSS. I contributed to a multistep warranty application, implementing shared form state, validation, and API-backed customer workflows.",
     details: {
       liveUrl: "https://trane.com/residential",
       github: "Private Repository",
@@ -45,7 +45,7 @@ export const projectsData: Project[] = [
     imageUrl:
       "https://www.alfredorafael.com/wp-content/uploads/2026/01/AMS-Project2.png",
     fullDescription:
-      "I contributed frontend components to American Standard Air while working at Trane Technologies. I also supported the headless WordPress publishing workflow, using Advanced Custom Fields and customized admin interfaces to help content and SEO teams manage site content.",
+      "I contributed frontend components to American Standard Air while working at Trane Technologies. I supported the headless publishing workflow using Advanced Custom Fields and customized admin interfaces, helping content and SEO teams manage site content.",
     details: {
       liveUrl: "https://www.americanstandardair.com/",
       github: "1,200 sq ft",

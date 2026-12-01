@@ -193,11 +193,7 @@ export const educationData = [
     period: "2010",
   },
 ];
-export const certificationsData = [
-  "AWS Certified Solutions Architect",
-  "Google Cloud Professional Developer",
-  "Meta Frontend Developer Certificate",
-];
+export const certificationsData = ["Cert 1", "Cert 2", "Cert 3"];
 export const skillsData = [
   {
     title: "Frontend",
@@ -245,7 +241,16 @@ export const skillsData = [
   },
   {
     title: "Testing, Design & Delivery",
-    skills: ["Jest", "Storybook", "Git", "Docker", "CI/CD", "Vercel", "Figma", "Sketch"],
+    skills: [
+      "Jest",
+      "Storybook",
+      "Git",
+      "Docker",
+      "CI/CD",
+      "Vercel",
+      "Figma",
+      "Sketch",
+    ],
   },
 ];
 export const testimonialsData = [

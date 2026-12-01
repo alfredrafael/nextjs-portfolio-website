@@ -47,33 +47,35 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <>
+    <main>
       <Hero />
-      <div className="-mt-6">
-        <Services />
-      </div>
-      <About />
-      <hr className="max-w-[70%] mx-auto" />
+      <Services />
+      <div className="soft-blue-gradient">
+        <About />
+        <hr className="max-w-[70%] mx-auto border-t-[#848687]! dark:border-t-[#495057]!" />
 
-      <div className="bg-linear-to-t from-background bg-background/75 pb-16">
-        <Projects />
+        <div className="pb-16">
+          <Projects />
+        </div>
       </div>
       <Ribbon
         ribbonImage="https://www.alfredorafael.com/wp-content/uploads/2020/05/computer-background.png"
         ribbonText="Let's build something great together"
         ribbonSubtext="Reach out to discuss how we can collaborate."
       />
-      <Container>
-        <div className="flex flex-col md:flex-row md:gap-8 lg:gap-10 py-4">
-          <div className="order-2 md:order-1">
-            <ContactForm />
+      <section aria-label="Contact" className="bg-background">
+        <Container>
+          <div className="flex flex-col md:flex-row md:gap-8 lg:gap-10 py-4">
+            <div className="order-2 md:order-1">
+              <ContactForm />
+            </div>
+            <div className="order-1 md:order-2 mb-5 md:mb-0 md:w-1/2 lg:w-2/5">
+              <ContactInfo />
+            </div>
           </div>
-          <div className="order-1 md:order-2 mb-5 md:mb-0 md:w-1/2 lg:w-2/5">
-            <ContactInfo />
-          </div>
-        </div>
-      </Container>
-    </>
+        </Container>
+      </section>
+    </main>
   );
 }
 

@@ -178,48 +178,50 @@ export default async function PersonalMessagePage({
    */
   if (!hasAccess) {
     return (
-      <Container className="max-w-xl py-10">
-        <div className="rounded-xl border bg-card p-6 sm:p-8">
-          <Prose>
-            <h2>Password Protected</h2>
+      <div className="soft-blue-gradient">
+        <Container className="max-w-xl py-10">
+          <div className="rounded-xl border bg-card p-6 sm:p-8">
+            <Prose>
+              <h2>Password Protected</h2>
 
-            <p>Enter the password to read this message.</p>
-          </Prose>
+              <p>Enter the password to read this message.</p>
+            </Prose>
 
-          <form
-            action={unlockMessage}
-            className="mt-6 space-y-4"
-            suppressHydrationWarning
-          >
-            <label htmlFor="password" className="block text-sm font-medium">
-              Password
-            </label>
-
-            <input
-              id="password"
-              name="password"
-              type="password"
-              required
-              autoComplete="current-password"
-              className="h-10 w-full rounded-md border bg-background px-3 text-sm"
+            <form
+              action={unlockMessage}
+              className="mt-6 space-y-4"
               suppressHydrationWarning
-            />
-
-            {error === "invalid" && (
-              <p className="text-sm text-destructive">
-                Incorrect password. Please try again.
-              </p>
-            )}
-
-            <button
-              type="submit"
-              className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground"
             >
-              View message
-            </button>
-          </form>
-        </div>
-      </Container>
+              <label htmlFor="password" className="block text-sm font-medium">
+                Password
+              </label>
+
+              <input
+                id="password"
+                name="password"
+                type="password"
+                required
+                autoComplete="current-password"
+                className="h-10 w-full rounded-md border bg-background px-3 text-sm"
+                suppressHydrationWarning
+              />
+
+              {error === "invalid" && (
+                <p className="text-sm text-destructive">
+                  Incorrect password. Please try again.
+                </p>
+              )}
+
+              <button
+                type="submit"
+                className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground"
+              >
+                View message
+              </button>
+            </form>
+          </div>
+        </Container>
+      </div>
     );
   }
 
@@ -240,7 +242,7 @@ export default async function PersonalMessagePage({
   return (
     <Section
       id="personalMessageContentPage"
-      className="bg-linear-to-b from-accent-foreground/5 to-background dark:from-accent-foreground/10 pt-0!"
+      className="soft-blue-gradient pt-0!"
     >
       {featuredMedia?.source_url ? (
         <div className="mb-6">

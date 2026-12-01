@@ -1,0 +1,57 @@
+<div id="portfolio-hero-preview" class="viz-dotted-background">
+  <style>
+    #portfolio-hero-preview { padding: 14px; }
+    #portfolio-hero-preview .hero-stage {
+      display: grid; place-items: center; min-height: 260px; padding: 36px 20px;
+      box-sizing: border-box; text-align: center; color: #fff; border-radius: 12px;
+      background: radial-gradient(ellipse at 55% 5%, #33475b, #182431 65%, #101821);
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    #portfolio-hero-preview .hero-stage [hidden] { display: none; }
+    #portfolio-hero-preview h2 { color: inherit; font: 500 clamp(26px, 6vw, 46px)/1.14 'Courier New', monospace; margin: 0; }
+    #portfolio-hero-preview p { margin: 14px auto 0; max-width: 47ch; color: #e3e9f0; }
+    #portfolio-hero-preview .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    #portfolio-hero-preview button {
+      min-height: 44px; padding: 8px 17px; border: 1px solid #e3e9f0; border-radius: 7px;
+      color: #fff; background: #182431; font: 600 15px/1.3 system-ui, sans-serif;
+    }
+    #portfolio-hero-preview button[data-view="website"] { color: #172130; background: #fff; }
+    @media (max-width: 399px) { #portfolio-hero-preview .hero-actions { flex-direction: column; } }
+  </style>
+  <div class="hero-stage">
+    <section data-panel="home">
+      <h2>Front-End Developer</h2>
+      <p>I build and improve websites for businesses and develop accessible front ends for product teams.</p>
+      <div class="hero-actions">
+        <button type="button" data-view="website">Website Help</button>
+        <button type="button" data-view="engineer">Hire a Front-End Engineer</button>
+      </div>
+    </section>
+    <section data-panel="website" hidden>
+      <h2>Website Help</h2>
+      <p>Build a new website or improve the one you have with help on design, technical SEO, and site speed.</p>
+      <div class="hero-actions"><button type="button" data-view="home">Back to hero</button></div>
+    </section>
+    <section data-panel="engineer" hidden>
+      <h2>Front-End Engineering</h2>
+      <p>React, Next.js, and TypeScript experience building accessible interfaces, reusable components, and CMS integrations.</p>
+      <div class="hero-actions"><button type="button" data-view="home">Back to hero</button></div>
+    </section>
+  </div>
+</div>
+<script>
+  (() => {
+    const preview = document.getElementById('portfolio-hero-preview');
+    const panels = preview.querySelectorAll('[data-panel]');
+    let lastHeroButton;
+    preview.querySelectorAll('button[data-view]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const destination = button.dataset.view;
+        if (destination !== 'home') lastHeroButton = button;
+        panels.forEach((panel) => { panel.hidden = panel.dataset.panel !== destination; });
+        const visiblePanel = preview.querySelector('[data-panel]:not([hidden])');
+        (destination === 'home' ? lastHeroButton : visiblePanel.querySelector('button')).focus();
+      });
+    });
+  })();
+</script>

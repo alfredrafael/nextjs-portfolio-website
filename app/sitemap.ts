@@ -23,6 +23,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${siteConfig.site_domain}/resume`,
     },
     {
+      url: `${siteConfig.site_domain}/website-help`,
+    },
+    {
+      url: `${siteConfig.site_domain}/engineering`,
+    },
+    {
       url: `${siteConfig.site_domain}/contact`,
     },
   ];

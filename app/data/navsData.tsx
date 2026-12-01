@@ -1,6 +1,8 @@
 // Define the menu items
 export const mainMenu = {
   home: "/",
+  hire: "/engineering",
+  help: "/website-help",
   resume: "/resume",
   // messages: "/personal-messages",
   // blog: "/posts",

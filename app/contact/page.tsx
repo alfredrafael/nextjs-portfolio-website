@@ -2,7 +2,7 @@
 import { Container } from "@/components/craft";
 import { ContactForm } from "@/components/contactForm";
 import ContactInfo from "@/components/contactInfo";
-import PageHeader from "@/components/pageHeader";
+import SecondaryPageHeader from "@/components/secondaryPageHeader";
 import type { Metadata } from "next";
 import { siteConfig } from "@/site.config";
 
@@ -38,10 +38,18 @@ export const metadata: Metadata = {
 export default function Contact() {
   return (
     <>
-      <PageHeader
+      <SecondaryPageHeader
         title="Get in Touch"
-        subtitle="I'm available for freelance projects and other opportunities. Reach out to discuss how we can collaborate!"
-        imgSrc="https://www.alfredorafael.com/wp-content/uploads/2026/01/pexels-nimlo-4509131-scaled.jpg"
+        subtitle={
+          <>
+            <span className="mt-10 block">
+              I'm available for freelance projects and other opportunities.{" "}
+              <br />
+              Reach out to discuss how we can collaborate!
+            </span>
+          </>
+        }
+        imgSrc="https://www.alfredorafael.com/wp-content/uploads/2026/12/pexels-silverkblack-39219481-flipped-scaled.png"
       />
 
       <Container>

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import Typewriter from "@/components/typewriter";
 import { useEffect, useState } from "react";
 
@@ -49,7 +51,7 @@ export default function HeroVideo() {
       <div className="hero-gradient" />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pb-60 text-center sm:px-8 sm:pb-24 lg:px-12 lg:pb-45">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-24 pb-36 text-center sm:px-8 lg:px-12 lg:pb-45">
         <h1
           className="text-balance font-medium text-3xl tracking-tight text-white sm:text-4xl md:text-5xl lg:text-7xl mt-1"
           style={{
@@ -61,27 +63,27 @@ export default function HeroVideo() {
           <Typewriter text={"Front-End Developer"} delay={160} />
         </h1>
 
-        {/* <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Link href="/contact">
-            <Button size="lg" className="w-full sm:w-auto">
-              Start a Project
-            </Button>
-          </Link>
+        <p className="mx-auto mt-5 max-w-xl text-pretty text-base leading-relaxed tracking-wide text-white/90 [text-shadow:0_1px_4px_rgba(0,0,0,0.9)] sm:text-lg">
+          I build and improve websites + develop product team's UI.
+        </p>
+
+        <div className="mx-auto mt-7 flex max-w-xs flex-col justify-center gap-3 sm:max-w-none sm:flex-row">
           <Button
+            asChild
+            size="lg"
+            className="bg-white/70 text-[#040182] hover:bg-white/90"
+          >
+            <Link href="/website-help">For Website Help</Link>
+          </Button>
+          <Button
+            asChild
             size="lg"
             variant="outline"
-            className="w-full sm:w-auto bg-transparent"
-            onClick={(e) => {
-              e.preventDefault();
-              const projectsSection = document.getElementById("projects");
-              if (projectsSection) {
-                projectsSection.scrollIntoView({ behavior: "smooth" });
-              }
-            }}
+            className="border-white/50 bg-[#040182]/50 text-white hover:bg-[#040182]/75 hover:text-white"
           >
-            View Work
+            <Link href="/engineering">For Hiring Managers</Link>
           </Button>
-        </div> */}
+        </div>
       </div>
     </section>
   );

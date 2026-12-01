@@ -73,7 +73,7 @@ export default async function Page({
   };
 
   return (
-    <main className="bg-linear-to-b from-accent-foreground/5 to-background dark:from-accent-foreground/10">
+    <main className="soft-blue-gradient">
       <Section>
         <Container>
           <div className="space-y-8">

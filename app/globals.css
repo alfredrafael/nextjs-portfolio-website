@@ -52,6 +52,17 @@
 
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-fade-left: fade-left 0.7s ease-out both;
+  --animate-page-fade: page-fade 220ms ease-out;
+
+  @keyframes page-fade {
+    from {
+      opacity: 0.75;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 
   @keyframes accordion-down {
     from {
@@ -67,6 +78,16 @@
     }
     to {
       height: 0;
+    }
+  }
+  @keyframes fade-left {
+    from {
+      opacity: 0;
+      transform: translateX(-24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
     }
   }
 }
@@ -91,22 +112,33 @@
 
 @utility modal-scrollbar {
   scrollbar-gutter: stable;
+  scrollbar-width: thin;
 
   @media (forced-colors: none) {
+    --modal-scrollbar-blue: #040182;
     --modal-scrollbar-thumb: color-mix(
       in srgb,
-      hsl(var(--foreground)) 65%,
+      var(--modal-scrollbar-blue) 65%,
       hsl(var(--background))
     );
-    --modal-scrollbar-track: hsl(var(--muted));
+    --modal-scrollbar-track: color-mix(
+      in srgb,
+      var(--modal-scrollbar-blue) 10%,
+      hsl(var(--background))
+    );
     scrollbar-color: var(--modal-scrollbar-thumb) var(--modal-scrollbar-track);
+
+    @variant dark {
+      --modal-scrollbar-blue: var(--color-indigo-300);
+    }
 
     @supports selector(::-webkit-scrollbar) {
       scrollbar-color: auto;
+      scrollbar-width: auto;
 
       &::-webkit-scrollbar {
-        width: 12px;
-        height: 12px;
+        width: 8px;
+        height: 8px;
       }
 
       &::-webkit-scrollbar-track {
@@ -116,12 +148,12 @@
 
       &::-webkit-scrollbar-thumb {
         background: var(--modal-scrollbar-thumb);
-        border: 2px solid var(--modal-scrollbar-track);
+        border: 1px solid var(--modal-scrollbar-track);
         border-radius: 9999px;
       }
 
       &::-webkit-scrollbar-thumb:hover {
-        background: hsl(var(--foreground));
+        background: var(--modal-scrollbar-blue);
       }
     }
   }
@@ -254,14 +286,19 @@
   );
 }
 
-/*// Services Gradient //////// */
 .services-gradient {
   background: linear-gradient(to bottom, #fafafa);
-  pointer-events: none;
 }
 
 .dark .services-gradient {
   background: linear-gradient(to bottom, #0a0a0a 0%, #181818 100%);
+}
+
+@utility soft-blue-gradient {
+  background-image: linear-gradient(to bottom, #edf0fa, #e1e7f8 50%, #dbe3f7);
+  @variant dark {
+    background-image: linear-gradient(to bottom, #151827, #1b2033 50%, #202840);
+  }
 }
 
 /*//About /////////////*/
