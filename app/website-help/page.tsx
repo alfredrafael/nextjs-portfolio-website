@@ -111,9 +111,9 @@ export default function WebsiteHelpPage() {
         <section aria-labelledby="website-services">
           <h2
             id="website-services"
-            className="mb-6 text-3xl font-medium tracking-tight"
+            className="mb-6 -mt-6 text-3xl font-medium tracking-tight"
           >
-            Website services
+            What can I do for you?
           </h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map(({ title, icon: Icon, description, details }) => (
