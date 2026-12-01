@@ -92,7 +92,7 @@ export default function WebsiteHelpPage() {
   return (
     <main className="soft-blue-gradient">
       <SecondaryPageHeader
-        imgSrc="https://www.alfredorafael.com/wp-content/uploads/2026/12/Working2-scaled-e1796086905178.png"
+        imgSrc="/images/headers/website-help.webp"
         title="Website Help"
         subtitle={
           <>

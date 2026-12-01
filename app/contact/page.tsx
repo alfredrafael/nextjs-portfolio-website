@@ -49,7 +49,7 @@ export default function Contact() {
             </span>
           </>
         }
-        imgSrc="https://www.alfredorafael.com/wp-content/uploads/2026/12/pexels-silverkblack-39219481-flipped-scaled.png"
+        imgSrc="/images/headers/contact.webp"
       />
 
       <Container>

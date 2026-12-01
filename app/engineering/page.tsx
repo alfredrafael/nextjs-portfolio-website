@@ -100,7 +100,7 @@ export default function EngineeringPage() {
   return (
     <main className="soft-blue-gradient">
       <SecondaryPageHeader
-        imgSrc="https://www.alfredorafael.com/wp-content/uploads/2026/12/pexels-nemuel-6424584.jpg"
+        imgSrc="/images/headers/engineering.webp"
         title="Front-End Engineering"
         subtitle={
           <>

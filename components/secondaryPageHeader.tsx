@@ -23,7 +23,8 @@ export default function SecondaryPageHeader({
             src={imgSrc}
             className="h-full w-full object-cover"
             fill
-            priority
+            preload
+            unoptimized={imgSrc.startsWith("/images/headers/")}
             alt={alt}
           />
           <div className="absolute inset-0 bg-background/80 dark:bg-background/85" />
