@@ -85,7 +85,7 @@ function ProjectModalContent({ project }: { project: Project }) {
 }
 export default function Projects() {
   return (
-    <Section className="px-6 max-w-6xl mx-auto" id="projects">
+    <Section className="px-6 max-w-6xl mx-auto scroll-mt-10" id="projects">
       <Prose className="pb-8 text-center">
         <h2>Portfolio</h2>
       </Prose>

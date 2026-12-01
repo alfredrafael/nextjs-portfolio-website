@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Accessibility, Award, Blocks, TestTube2, Users2 } from "lucide-react";
+import {
+  Accessibility,
+  Award,
+  BriefcaseBusiness,
+  Code2,
+  DollarSign,
+  IdCard,
+  MessageCircle,
+  ShieldCheck,
+  Users2,
+} from "lucide-react";
 import { Container } from "@/components/craft";
 import SecondaryPageHeader from "@/components/secondaryPageHeader";
 import { Button } from "@/components/ui/button";
@@ -38,28 +48,51 @@ const experience = [
 
 const highlights = [
   {
-    icon: Accessibility,
-    title: "Accessibility-first",
-    description:
-      "Build to WCAG 2.1 and Section 508 standards, with semantic HTML and keyboard-accessible interfaces as the default, not an afterthought.",
+    icon: IdCard,
+    title: "Are you a U.S. citizen?",
+    description: "Yes, I'm a U.S. citizen and a proud U.S. Army veteran.",
   },
   {
-    icon: TestTube2,
-    title: "Test-covered components",
+    icon: ShieldCheck,
+    title: "Will you need sponsorship?",
     description:
-      "Use Jest to cover shared components and customer workflows, and review pull requests to catch regressions before release.",
+      "No. I don't require employment sponsorship now or in the future.",
   },
   {
-    icon: Blocks,
-    title: "Reusable architecture",
+    icon: BriefcaseBusiness,
+    title: "Have you worked for our company before?",
     description:
-      "Design component libraries and CMS integrations that scale across an enterprise monorepo instead of one-off page builds.",
+      "No. If checking for prior employment, my résumé lists the companies I've worked for.",
+  },
+  {
+    icon: MessageCircle,
+    title: "What are your preferred pronouns?",
+    description:
+      "Nope, normal! The way we used to talk to each other back in the 90's, 2000's, and the early 2010's.",
   },
   {
     icon: Users2,
-    title: "Cross-functional collaboration",
+    title: "How do you work with other teams?",
     description:
-      "Work directly with product managers, designers, publishers, and backend engineers using Jira, Git, and Figma.",
+      "I work directly with product managers, designers, publishers, and backend engineers. We use Jira to track work, Figma to review designs, and Git to collaborate on code.",
+  },
+  {
+    icon: Code2,
+    title: "What front-end technologies do you work with?",
+    description:
+      "I use React, Next.js, and TypeScript to build reusable components and connect interfaces to APIs. I also have experience building publishing tools in WordPress.",
+  },
+  {
+    icon: DollarSign,
+    title: "What are your salary expectations?",
+    description:
+      "It depends on the role, responsibilities, and overall compensation package. I'll be happy to take a paycut for the right opportunity.",
+  },
+  {
+    icon: Accessibility,
+    title: "Do you have experience with web accessibility?",
+    description:
+      "Yes. At MIT, I supported accessibility requirements while modernizing interfaces across more than 30 WordPress sites.",
   },
 ];
 
@@ -69,13 +102,20 @@ export default function EngineeringPage() {
       <SecondaryPageHeader
         imgSrc="https://www.alfredorafael.com/wp-content/uploads/2026/12/pexels-nemuel-6424584.jpg"
         title="Front-End Engineering"
-        subtitle="I build accessible web applications with React, Next.js, and TypeScript. My work includes reusable components, API-backed workflows, and CMS integrations that make it easier to publish content."
+        subtitle={
+          <>
+            I build accessible web applications with React, Next.js, and
+            TypeScript. <br />
+            My work includes reusable components, API-backed workflows, and CMS
+            integrations that make it easier to publish content.
+          </>
+        }
       >
         <Button asChild variant="buttonBlue" size="lg">
           <Link href="/resume">View résumé</Link>
         </Button>
         <Button asChild variant="outline" size="lg">
-          <Link href="/contact">Get in touch</Link>
+          <Link href="/#projects">View Projects</Link>
         </Button>
       </SecondaryPageHeader>
 
@@ -85,8 +125,13 @@ export default function EngineeringPage() {
             id="engineering-highlights"
             className="mb-6 text-3xl font-medium tracking-tight"
           >
-            What I bring to a team
+            Frequently Asked Questions
           </h2>
+          <p className="mb-6 text-[#565656] dark:text-muted-foreground">
+            Hiring managers and online applications tend to ask these so often I
+            felt like making a checklist. I am sure some HR will still ask
+            anyway.
+          </p>
           <hr className="mb-8 border-t-[#848687]! dark:border-t-[#495057]!" />
           <div className="grid gap-5 sm:grid-cols-2">
             {highlights.map(({ icon: Icon, title, description }) => (
@@ -110,7 +155,7 @@ export default function EngineeringPage() {
           </div>
         </section>
 
-        <section aria-labelledby="engineering-experience" className="mb-14">
+        {/* <section aria-labelledby="engineering-experience" className="mb-14">
           <h2
             id="engineering-experience"
             className="mb-6 text-3xl font-medium tracking-tight"
@@ -168,7 +213,7 @@ export default function EngineeringPage() {
               </div>
             ))}
           </div>
-        </section>
+        </section> */}
 
         {/* <section aria-labelledby="engineering-certifications" className="mb-14">
           <h2
@@ -188,11 +233,12 @@ export default function EngineeringPage() {
               </li>
             ))}
           </ul>
-        </section> */}
+        </section> 
 
         <Button asChild variant="outline" className="mt-8">
           <Link href="/#projects">View portfolio projects</Link>
         </Button>
+        */}
       </Container>
     </main>
   );

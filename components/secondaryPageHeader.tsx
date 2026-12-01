@@ -35,7 +35,7 @@ export default function SecondaryPageHeader({
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#535353] dark:text-muted-foreground">
             {subtitle}
           </p>
         )}
