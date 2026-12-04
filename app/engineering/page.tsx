@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import {
   Accessibility,
   Award,
@@ -10,6 +11,7 @@ import {
   MessageCircle,
   ShieldCheck,
   Users2,
+  type LucideIcon,
 } from "lucide-react";
 import { Container } from "@/components/craft";
 import SecondaryPageHeader from "@/components/secondaryPageHeader";
@@ -25,7 +27,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/engineering" },
 };
 
-const experience = [
+const experience: {
+  company: string;
+  focus: string;
+  description: ReactNode;
+}[] = [
   {
     company: "Trane Technologies",
     focus: "React and customer workflows",
@@ -46,53 +52,99 @@ const experience = [
   },
 ];
 
-const highlights = [
+const highlights: {
+  icon: LucideIcon;
+  title: string;
+  description: ReactNode;
+}[] = [
   {
     icon: IdCard,
     title: "Are you a U.S. citizen?",
-    description: "Yes, I'm a U.S. citizen and a proud U.S. Army veteran.",
+    description: (
+      <>
+        <strong>Yes</strong>, I'm a U.S. citizen and a proud U.S. Army veteran.
+      </>
+    ),
   },
   {
     icon: ShieldCheck,
-    title: "Will you need sponsorship?",
-    description:
-      "No. I don't require employment sponsorship now or in the future.",
-  },
-  {
-    icon: BriefcaseBusiness,
-    title: "Have you worked for our company before?",
-    description:
-      "No. If checking for prior employment, my résumé lists the companies I've worked for.",
+    title: "Will you need sponsorship now, or in the future?",
+    description: (
+      <>No. I don't require employment sponsorship now or in the future.</>
+    ),
   },
   {
     icon: MessageCircle,
     title: "What are your preferred pronouns?",
-    description:
-      "Nope, normal! The way we used to talk to each other back in the 90's, 2000's, and the early 2010's.",
+    description: (
+      <>
+        Normal. The way we used to talk to each other back in the 90's, 2000's,
+        and the early 2010's.
+      </>
+    ),
+  },
+  {
+    icon: BriefcaseBusiness,
+    title: "Have you worked for our company before?",
+    description: (
+      <>
+        No. If I did, ya'll would know from my résumé; it lists the companies
+        I've worked for.{" "}
+      </>
+    ),
   },
   {
     icon: Users2,
-    title: "How do you work with other teams?",
-    description:
-      "I work directly with product managers, designers, publishers, and backend engineers. We use Jira to track work, Figma to review designs, and Git to collaborate on code.",
+    title: "Are you subject to a non-compete agreement?",
+    description: <>No. I am not subject to any non-compete agreements.</>,
+  },
+  {
+    icon: Users2,
+    title: "Are you eligible to work in the country you are applying to?",
+    description: (
+      <>Yes. I am eligible to work in the country I am applying to.</>
+    ),
   },
   {
     icon: Code2,
-    title: "What front-end technologies do you work with?",
-    description:
-      "I use React, Next.js, and TypeScript to build reusable components and connect interfaces to APIs. I also have experience building publishing tools in WordPress.",
+    title: "Do you have any relatives working at our company?",
+    description: (
+      <>
+        No. I do not have any relatives working at any company I am intereted
+        in. If I did, I would disclose it.
+      </>
+    ),
   },
   {
     icon: DollarSign,
     title: "What are your salary expectations?",
-    description:
-      "It depends on the role, responsibilities, and overall compensation package. I'll be happy to take a paycut for the right opportunity.",
+    description: (
+      <>
+        It depends on the role, responsibilities, and overall compensation
+        package. I'll be happy to take a paycut for the right opportunity.
+      </>
+    ),
+  },
+  {
+    icon: Code2,
+    title: "What front-end technologies do you work with?",
+    description: (
+      <>
+        I use React, Next.js, and TypeScript to build reusable components and
+        connect interfaces to APIs. I also have experience building publishing
+        tools in WordPress.
+      </>
+    ),
   },
   {
     icon: Accessibility,
     title: "Do you have experience with web accessibility?",
-    description:
-      "Yes. At MIT, I supported accessibility requirements while modernizing interfaces across more than 30 WordPress sites.",
+    description: (
+      <>
+        Yes. At MIT, I supported accessibility requirements while modernizing
+        interfaces across more than 30 WordPress sites.
+      </>
+    ),
   },
 ];
 
@@ -125,12 +177,11 @@ export default function EngineeringPage() {
             id="engineering-highlights"
             className="mb-6 text-3xl font-medium tracking-tight"
           >
-            Frequently Asked Questions
+            Non-technical FAQ's
           </h2>
           <p className="mb-6 text-[#565656] dark:text-muted-foreground">
-            Hiring managers and online applications tend to ask these so often I
-            felt like making a checklist. I am sure some HR will still ask
-            anyway.
+            Hiring managers and job applications tend to ask these, so here are
+            my answers.
           </p>
           <hr className="mb-8 border-t-[#848687]! dark:border-t-[#495057]!" />
           <div className="grid gap-5 sm:grid-cols-2">
@@ -146,9 +197,9 @@ export default function EngineeringPage() {
                   <h3 className="text-lg font-semibold tracking-tight">
                     {title}
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  <div className="mt-1 text-base leading-relaxed text-muted-foreground">
                     {description}
-                  </p>
+                  </div>
                 </div>
               </div>
             ))}
@@ -175,9 +226,9 @@ export default function EngineeringPage() {
                 <h3 className="text-xl font-semibold tracking-tight">
                   {company}
                 </h3>
-                <p className="mt-4 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
+                <div className="mt-4 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground">
                   {description}
-                </p>
+                </div>
               </article>
             ))}
           </div>
