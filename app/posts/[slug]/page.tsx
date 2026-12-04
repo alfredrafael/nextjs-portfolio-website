@@ -94,7 +94,7 @@ export default async function Page({
         <Container className="pb-0! pt-1! md:pt-6! -mb-6">
           <div className="max-w-2xl">
             <h1
-              className="my-4 text-2xl md:text-3xl font-semibold"
+              className="my-4 wrap-anywhere text-2xl font-semibold md:text-3xl"
               dangerouslySetInnerHTML={{
                 __html: post.title.rendered,
               }}
@@ -103,7 +103,7 @@ export default async function Page({
           </div>
         </Container>
       )}
-      <Container className="min-h-screen pb-16 overflow-x-hidden">
+      <Container className="relative -mt-8 min-h-screen overflow-x-hidden pb-16 before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:border-t before:border-muted-foreground sm:before:right-0 sm:before:left-8">
         {/* Guard against wide tables/code blocks in WP content forcing horizontal overflow on mobile */}
         <div
           className="prose prose-lg dark:prose-invert max-w-2xl wrap-break-word [&_pre]:overflow-x-auto [&_table]:block [&_table]:overflow-x-auto [&_table]:max-w-full"

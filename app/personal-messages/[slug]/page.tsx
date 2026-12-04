@@ -2,7 +2,7 @@
 
 import { cookies } from "next/headers";
 import { redirect, notFound } from "next/navigation";
-import PageHeader from "@/components/pageHeader";
+import SecondaryPageHeader from "@/components/secondaryPageHeader";
 
 import {
   getPersonalMessageBySlug,
@@ -246,11 +246,11 @@ export default async function PersonalMessagePage({
     >
       {featuredMedia?.source_url ? (
         <div className="mb-6">
-          <PageHeader
-            title={message.title.rendered}
+          <SecondaryPageHeader
+            title={stripHtml(message.title.rendered)}
             imgSrc={featuredMedia.source_url}
-            alt={message.title.rendered}
-            textAlign="left"
+            alt={featuredMedia.alt_text || stripHtml(message.title.rendered)}
+            fadeToPage
           />
         </div>
       ) : (
@@ -266,7 +266,7 @@ export default async function PersonalMessagePage({
           </div>
         </Container>
       )}
-      <Container className="min-h-screen pb-16 pt-0! overflow-x-hidden">
+      <Container className="relative -mt-8 min-h-screen overflow-x-hidden pb-16 before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:border-t before:border-muted-foreground sm:before:right-0 sm:before:left-8">
         <div className="max-w-2xl">
           {/* Guard against wide tables/code blocks in WP content forcing horizontal overflow on mobile */}
           <div

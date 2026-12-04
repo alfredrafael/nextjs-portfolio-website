@@ -20,11 +20,14 @@ export default function SecondaryPageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className={cn("relative overflow-hidden", !fadeToPage && "border-b")}>
+    <header
+      className={cn("relative overflow-hidden", !fadeToPage && "border-b")}
+    >
       <div
         className={cn(
           "absolute inset-0 bg-linear-to-br from-[#040182]/10 to-transparent dark:from-[#403dba]/35",
-          fadeToPage && "mask-[linear-gradient(to_bottom,black_45%,transparent)]",
+          fadeToPage &&
+            "mask-[linear-gradient(to_bottom,black_45%,transparent)]",
         )}
       >
         {imgSrc && (
@@ -48,7 +51,7 @@ export default function SecondaryPageHeader({
           fadeToPage && "py-23 sm:py-32",
         )}
       >
-        <h1 className="font-serif text-4xl tracking-tight sm:text-5xl">
+        <h1 className="wrap-anywhere font-serif text-4xl tracking-tight sm:text-5xl">
           <TypewriterTitle text={title} />
         </h1>
         {subtitle && (
