@@ -88,7 +88,7 @@ const highlights: {
     title: "Have you worked for our company before?",
     description: (
       <>
-        No. If I did, ya'll would know from my résumé; it lists the companies
+        No. If I did, ya'll would know from my résumé; it lists every company
         I've worked for.{" "}
       </>
     ),
