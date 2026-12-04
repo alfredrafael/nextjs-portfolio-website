@@ -1,6 +1,39 @@
 @media (prefers-reduced-motion: no-preference) {
   .titleCharacter {
+    position: relative;
     animation: typeCharacter 1ms step-end both;
+  }
+
+  .titleCharacter::after {
+    position: absolute;
+    inset-inline-start: 100%;
+    top: 0;
+    content: "|";
+    opacity: 0;
+    animation: moveCursor 28ms steps(1, end);
+    animation-delay: inherit;
+  }
+
+  .titleCharacter:last-child::after {
+    animation-name: blinkCursor;
+    animation-duration: 900ms;
+    animation-iteration-count: 4;
+  }
+}
+
+@keyframes moveCursor {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes blinkCursor {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
   }
 }
 
