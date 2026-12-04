@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { FaqDescription } from "./faq-description";
+import { FadeInView } from "@/components/fade-in-view";
 import {
   Accessibility,
   Award,
@@ -69,9 +71,7 @@ const highlights: {
   {
     icon: ShieldCheck,
     title: "Will you need sponsorship now, or in the future?",
-    description: (
-      <>No. I don't require employment sponsorship now or in the future.</>
-    ),
+    description: <>No. I don't require sponsorship 'now or in the future'.</>,
   },
   {
     icon: MessageCircle,
@@ -100,9 +100,9 @@ const highlights: {
   },
   {
     icon: Users2,
-    title: "Are you eligible to work in the country you are applying to?",
+    title: "Are you eligible to work in the country you are applying?",
     description: (
-      <>Yes. I am eligible to work in the country I am applying to.</>
+      <>Yes. I avoid applying to countries where I am not eligible.</>
     ),
   },
   {
@@ -110,7 +110,7 @@ const highlights: {
     title: "Do you have any relatives working at our company?",
     description: (
       <>
-        No. I do not have any relatives working at any company I am intereted
+        No. I do not have any relatives working at any company I am interested
         in. If I did, I would disclose it.
       </>
     ),
@@ -166,7 +166,7 @@ export default function EngineeringPage() {
         <Button asChild variant="buttonBlue" size="lg">
           <Link href="/resume">View résumé</Link>
         </Button>
-        <Button asChild variant="outline" size="lg">
+        <Button asChild variant="outline" size="lg" className="shadow-sm">
           <Link href="/#projects">View Projects</Link>
         </Button>
       </SecondaryPageHeader>
@@ -185,8 +185,12 @@ export default function EngineeringPage() {
           </p>
           <hr className="mb-8 border-t-[#848687]! dark:border-t-[#495057]!" />
           <div className="grid gap-5 sm:grid-cols-2">
-            {highlights.map(({ icon: Icon, title, description }) => (
-              <div key={title} className="flex min-w-0 gap-4">
+            {highlights.map(({ icon: Icon, title, description }, index) => (
+              <FadeInView
+                key={title}
+                index={index}
+                className="flex min-w-0 gap-4 px-4 pt-6 pb-8 rounded-2xl bg-white shadow-md"
+              >
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted">
                   <Icon
                     aria-hidden="true"
@@ -197,11 +201,9 @@ export default function EngineeringPage() {
                   <h3 className="text-lg font-semibold tracking-tight">
                     {title}
                   </h3>
-                  <div className="mt-1 text-base leading-relaxed text-muted-foreground">
-                    {description}
-                  </div>
+                  <FaqDescription>{description}</FaqDescription>
                 </div>
-              </div>
+              </FadeInView>
             ))}
           </div>
         </section>

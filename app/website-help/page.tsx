@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Accessibility,
+  Check,
   Gauge,
   Globe,
   HeartHandshake,
@@ -9,6 +10,7 @@ import {
   Search,
 } from "lucide-react";
 import { Container } from "@/components/craft";
+import { FadeInView } from "@/components/fade-in-view";
 import SecondaryPageHeader from "@/components/secondaryPageHeader";
 import { Button } from "@/components/ui/button";
 import WebsiteHelpContactButton from "./contact-modal-button";
@@ -115,30 +117,44 @@ export default function WebsiteHelpPage() {
           >
             What can I do for you?
           </h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map(({ title, icon: Icon, description, details }) => (
-              <article
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {services.map(({ title, icon: Icon, description, details }, index) => (
+              <FadeInView
                 key={title}
-                className="flex min-w-0 flex-col rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-sm"
+                as="article"
+                index={index}
+                className="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-sm sm:p-6"
               >
-                <span className="mb-6 inline-flex self-start rounded-full bg-muted p-2.5">
-                  <Icon
-                    aria-hidden="true"
-                    className="size-5 text-[#040182] dark:text-indigo-300"
-                  />
-                </span>
-                <h3 className="text-xl font-semibold tracking-tight">
-                  {title}
-                </h3>
-                <p className="mb-6 mt-3 text-sm leading-relaxed text-muted-foreground">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-linear-to-b from-indigo-500/8 to-transparent dark:from-indigo-400/12"
+                />
+                <div className="relative flex items-center gap-3 border-b border-border/70 pb-4">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-indigo-200/80 bg-indigo-50 text-[#040182] shadow-sm dark:border-indigo-400/25 dark:bg-indigo-400/10 dark:text-indigo-300">
+                    <Icon aria-hidden="true" className="size-6" />
+                  </span>
+                  <h3 className="min-w-0 text-balance text-xl leading-snug font-semibold tracking-tight">
+                    {title}
+                  </h3>
+                </div>
+                <p className="relative mt-4 mb-5 text-base leading-relaxed text-neutral-700 dark:text-muted-foreground">
                   {description}
                 </p>
-                <ul className="flex-1 list-disc space-y-2 border-t border-border pt-4 pl-5 text-sm leading-relaxed">
+                <ul
+                  role="list"
+                  className="mt-auto space-y-3 rounded-xl border border-border/80 bg-muted/50 p-4 text-sm leading-relaxed"
+                >
                   {details.map((detail) => (
-                    <li key={detail}>{detail}</li>
+                    <li key={detail} className="flex gap-2.5">
+                      <Check
+                        aria-hidden="true"
+                        className="mt-1 size-3.5 shrink-0 text-[#040182] dark:text-indigo-300"
+                      />
+                      <span>{detail}</span>
+                    </li>
                   ))}
                 </ul>
-              </article>
+              </FadeInView>
             ))}
           </div>
         </section>
