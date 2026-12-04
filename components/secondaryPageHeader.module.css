@@ -1,0 +1,15 @@
+@media (prefers-reduced-motion: no-preference) {
+  .titleCharacter {
+    animation: typeCharacter 1ms step-end both;
+  }
+}
+
+@keyframes typeCharacter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
