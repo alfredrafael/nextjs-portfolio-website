@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import PageHeader from "@/components/pageHeader";
+import SecondaryPageHeader from "@/components/secondaryPageHeader";
 
 export const dynamic = "force-dynamic";
 
@@ -83,11 +83,12 @@ export default async function Page({
       className="bg-linear-to-b from-accent-foreground/5 to-background dark:from-accent-foreground/10 pt-0!"
     >
       {featuredMedia?.source_url ? (
-        <PageHeader
-          title={post.title.rendered}
+        <SecondaryPageHeader
+          title={stripHtml(post.title.rendered)}
           imgSrc={featuredMedia.source_url}
-          alt={post.title.rendered}
-          textAlign="left"
+          alt={featuredMedia.alt_text || stripHtml(post.title.rendered)}
+          subtitle={stripHtml(post.excerpt.rendered)}
+          fadeToPage
         />
       ) : (
         <Container className="pb-0! pt-1! md:pt-6! -mb-6">

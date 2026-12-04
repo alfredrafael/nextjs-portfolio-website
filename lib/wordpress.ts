@@ -52,6 +52,7 @@ export interface WordPressResponse<T> {
 
 const USER_AGENT = "Next.js WordPress Client";
 const CACHE_TTL = 60; // 1 minute
+const POSTS_LIST_CACHE_TTL = 15; // seconds
 
 // Core fetch - throws on error (for functions that require data)
 async function wordpressFetch<T>(
@@ -103,6 +104,7 @@ async function wordpressFetchPaginated<T>(
   path: string,
   query?: Record<string, any>,
   tags: string[] = ["wordpress"],
+  revalidate = CACHE_TTL,
 ): Promise<WordPressResponse<T>> {
   if (!baseUrl) {
     throw new Error("WordPress URL not configured");
@@ -112,7 +114,7 @@ async function wordpressFetchPaginated<T>(
 
   const response = await fetch(url, {
     headers: { "User-Agent": USER_AGENT },
-    next: { tags, revalidate: CACHE_TTL },
+    next: { tags, revalidate },
   });
 
   if (!response.ok) {
@@ -137,6 +139,7 @@ async function wordpressFetchPaginatedGraceful<T>(
   path: string,
   query?: Record<string, any>,
   tags: string[] = ["wordpress"],
+  revalidate = CACHE_TTL,
 ): Promise<WordPressResponse<T[]>> {
   const emptyResponse: WordPressResponse<T[]> = {
     data: [],
@@ -146,7 +149,7 @@ async function wordpressFetchPaginatedGraceful<T>(
   if (!isConfigured) return emptyResponse;
 
   try {
-    return await wordpressFetchPaginated<T[]>(path, query, tags);
+    return await wordpressFetchPaginated<T[]>(path, query, tags, revalidate);
   } catch {
     console.warn(`WordPress paginated fetch failed for ${path}`);
     return emptyResponse;
@@ -194,6 +197,7 @@ export async function getPostsPaginated(
     "/wp-json/wp/v2/posts",
     query,
     cacheTags,
+    POSTS_LIST_CACHE_TTL,
   );
 }
 
