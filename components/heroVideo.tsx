@@ -60,7 +60,7 @@ export default function HeroVideo() {
             // fontWeight: "530",
           }}
         >
-          <Typewriter text={"Front-End Developer"} delay={110} />
+          <Typewriter text={"Software Developer"} delay={110} />
         </h1>
 
         <p className="mx-auto mt-5 max-w-xl text-pretty text-base leading-relaxed tracking-wide text-white/90 [text-shadow:0_1px_4px_rgba(0,0,0,0.9)] sm:text-lg">
