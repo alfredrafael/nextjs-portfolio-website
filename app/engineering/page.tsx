@@ -24,7 +24,7 @@ export default function EngineeringPage() {
     <main className="soft-blue-gradient">
       <SecondaryPageHeader
         imgSrc="/images/headers/engineering.webp"
-        title="Front-End Engineering"
+        title="Software Engineering"
         subtitle={
           <>
             I build accessible web applications with React, Next.js, and
