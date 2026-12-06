@@ -9,31 +9,27 @@ import { projectsData, type Project } from "@/app/data/projectsData";
 
 function ProjectCard({ title, imageUrl }: Project) {
   return (
-    <Dialog.Trigger asChild>
-      <button
-        type="button"
-        className="group relative overflow-hidden rounded-lg text-left shadow-md transition-transform hover:scale-[1.02] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring border border-accent-foreground/25"
-      >
-        {/* Image */}
-        <div className="relative aspect-video w-full">
-          <Image
-            src={imageUrl || "/placeholder.svg"}
-            alt=""
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-          {/* Dark overlay gradient */}
-          <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/60 via-black/40 to-black/5" />
-        </div>
-
-        {/* Overlay text */}
-        <div className="absolute inset-x-0 bottom-0 p-6 text-foreground">
-          <h3 className="mb-2 text-xl font-bold leading-tight text-white">
+    <h3>
+      <Dialog.Trigger asChild>
+        <button
+          type="button"
+          className="group relative block h-full w-full overflow-hidden rounded-lg text-left shadow-md transition-transform hover:scale-[1.02] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring border border-accent-foreground/25"
+        >
+          <span className="relative block aspect-video w-full">
+            <Image
+              src={imageUrl || "/placeholder.svg"}
+              alt=""
+              fill
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <span className="absolute inset-0 bg-linear-to-t from-black/90 via-black/60 via-black/40 to-black/5" />
+          </span>
+          <span className="absolute inset-x-0 bottom-0 px-6 pt-6 pb-8 text-xl font-bold leading-tight text-white">
             {title}
-          </h3>
-        </div>
-      </button>
-    </Dialog.Trigger>
+          </span>
+        </button>
+      </Dialog.Trigger>
+    </h3>
   );
 }
 
