@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { FaqDescription } from "./faq-description";
 import { FadeInView } from "@/components/fade-in-view";
 import { Award } from "lucide-react";
-import { faqItems } from "@/data";
+import { faqItems } from "@/app/engineering/data";
 import { Container } from "@/components/craft";
 import SecondaryPageHeader from "@/components/secondaryPageHeader";
 import { Button } from "@/components/ui/button";

@@ -1,13 +1,15 @@
 import type { ReactNode } from "react";
 import {
   Accessibility,
+  Banknote,
   BriefcaseBusiness,
   Code2,
-  DollarSign,
+  FileCheck2,
+  FileLock2,
+  Globe,
   IdCard,
   MessageCircle,
-  ShieldCheck,
-  Users2,
+  UsersRound,
   type LucideIcon,
 } from "lucide-react";
 
@@ -26,17 +28,22 @@ export const faqItems: {
     ),
   },
   {
-    icon: ShieldCheck,
-    title: "Will you need sponsorship now, or in the future?",
-    description: <>No. I don't require sponsorship 'now or in the future'.</>,
+    icon: FileCheck2,
+    title: "Will you 'now or in the future' require sponsorship?",
+    description: (
+      <>
+        <strong>No</strong>. I don't require sponsorship, not now nor in the
+        future.
+      </>
+    ),
   },
   {
     icon: MessageCircle,
     title: "What are your preferred pronouns?",
     description: (
       <>
-        Normal. The way we used to talk to each other back in the 90's, 2000's,
-        and the early 2010's.
+        <strong>Nope</strong>, normal! The way we used to talk to each other
+        back in the 90's, 2000's, and the early 2010's.
       </>
     ),
   },
@@ -45,40 +52,47 @@ export const faqItems: {
     title: "Have you worked for our company before?",
     description: (
       <>
-        No. If I did, ya'll would know from my résumé; it lists every company
-        I've worked for.{" "}
+        <strong>No</strong>. No. If I did, ya'll would know from my résumé; it
+        lists every company I've worked for.{" "}
       </>
     ),
   },
   {
-    icon: Users2,
+    icon: FileLock2,
     title: "Are you subject to a non-compete agreement?",
-    description: <>No. I am not subject to any non-compete agreements.</>,
-  },
-  {
-    icon: Users2,
-    title: "Are you eligible to work in the country you are applying?",
     description: (
-      <>Yes. I avoid applying to countries where I am not eligible.</>
+      <>
+        <strong>No</strong>. I am not subject to any non-compete agreements.
+      </>
     ),
   },
   {
-    icon: Code2,
+    icon: Globe,
+    title: "Are you eligible to work in the country you are applying?",
+    description: (
+      <>
+        <strong>Yes</strong>. I avoid applying to countries where I am not
+        eligible.
+      </>
+    ),
+  },
+  {
+    icon: UsersRound,
     title: "Do you have any relatives working at our company?",
     description: (
       <>
-        No. I do not have any relatives working at any company I am interested
-        in. If I did, I would disclose it.
+        <strong>No</strong>. I do not have any relatives working at any company
+        I am interested in. If I did, I would disclose it.
       </>
     ),
   },
   {
-    icon: DollarSign,
+    icon: Banknote,
     title: "What are your salary expectations?",
     description: (
       <>
-        It depends on the role, responsibilities, and overall compensation
-        package. I'll be happy to take a paycut for the right opportunity.
+        <strong>It depends</strong> on the role, responsibilities, and overall
+        compensation package. Let's talk!
       </>
     ),
   },
@@ -98,8 +112,8 @@ export const faqItems: {
     title: "Do you have experience with web accessibility?",
     description: (
       <>
-        Yes. At MIT, I supported accessibility requirements while modernizing
-        interfaces across more than 30 WordPress sites.
+        <strong>Yes</strong>. At MIT, I supported accessibility requirements
+        while modernizing interfaces across more than 30 WordPress sites.
       </>
     ),
   },
