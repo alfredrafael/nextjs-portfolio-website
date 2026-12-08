@@ -52,8 +52,8 @@ export const faqItems: {
     title: "Have you worked for our company before?",
     description: (
       <>
-        <strong>No</strong>. No. If I did, ya'll would know from my résumé; it
-        lists every company I've worked for.{" "}
+        <strong>No</strong>. If I did, ya'll would know from my résumé; it lists
+        every company I've worked for.{" "}
       </>
     ),
   },
