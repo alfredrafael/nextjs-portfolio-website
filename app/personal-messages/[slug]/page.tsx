@@ -3,6 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect, notFound } from "next/navigation";
 import SecondaryPageHeader from "@/components/secondaryPageHeader";
+import { TypewriterTitle } from "@/components/typewriter-title";
 
 import {
   getPersonalMessageBySlug,
@@ -235,6 +236,7 @@ export default async function PersonalMessagePage({
     ? (protectedContent ?? "")
     : message.content.rendered;
 
+  const title = stripHtml(message.title.rendered);
   const featuredMedia = message.featured_media
     ? await getFeaturedMediaById(message.featured_media)
     : null;
@@ -247,26 +249,23 @@ export default async function PersonalMessagePage({
       {featuredMedia?.source_url ? (
         <div className="mb-6">
           <SecondaryPageHeader
-            title={stripHtml(message.title.rendered)}
+            title={title}
             imgSrc={featuredMedia.source_url}
-            alt={featuredMedia.alt_text || stripHtml(message.title.rendered)}
+            alt={featuredMedia.alt_text || title}
             fadeToPage
           />
         </div>
       ) : (
         <Container className="pb-0!">
           <div className="max-w-2xl">
-            <h1
-              className="my-4 text-2xl md:text-3xl font-semibold"
-              dangerouslySetInnerHTML={{
-                __html: message.title.rendered,
-              }}
-            />
-            <hr className="my-7 border-t-[#848687]! dark:border-t-[#495057]!" />
+            <h1 className="wrap-anywhere font-serif text-4xl tracking-tight sm:text-5xl">
+              <TypewriterTitle text={title} />
+            </h1>
+            {/* <hr className="my-8 border-t-[#848687]! dark:border-t-[#495057]!" /> */}
           </div>
         </Container>
       )}
-      <Container className="relative -mt-8 min-h-screen overflow-x-hidden pb-16 before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:border-t before:border-muted-foreground sm:before:right-0 sm:before:left-8">
+      <Container className="relative md:mt-8 mt-4 min-h-screen overflow-x-hidden pb-16 before:pointer-events-none before:absolute before:inset-x-6 before:top-0 before:border-t before:border-muted-foreground sm:before:right-0 sm:before:left-8">
         <div className="max-w-2xl">
           {/* Guard against wide tables/code blocks in WP content forcing horizontal overflow on mobile */}
           <div

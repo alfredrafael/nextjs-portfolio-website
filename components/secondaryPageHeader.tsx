@@ -1,6 +1,6 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { Container } from "@/components/craft";
+import { SecondaryPageHeaderImage } from "@/components/secondary-page-header-image";
 import { TypewriterTitle } from "@/components/typewriter-title";
 import { cn } from "@/lib/utils";
 
@@ -31,17 +31,7 @@ export default function SecondaryPageHeader({
         )}
       >
         {imgSrc && (
-          <>
-            <Image
-              src={imgSrc}
-              className="h-full w-full object-cover"
-              fill
-              preload
-              unoptimized={imgSrc.startsWith("/images/headers/")}
-              alt={alt}
-            />
-            <div className="absolute inset-0 bg-background/80 dark:bg-background/85" />
-          </>
+          <SecondaryPageHeaderImage key={imgSrc} src={imgSrc} alt={alt} />
         )}
       </div>
 
