@@ -9,6 +9,7 @@ export default function SecondaryPageHeader({
   subtitle,
   imgSrc = "",
   alt = "Header Image",
+  fadeInImage = true,
   fadeToPage = false,
   children,
 }: {
@@ -16,6 +17,7 @@ export default function SecondaryPageHeader({
   subtitle?: ReactNode | string;
   imgSrc?: string;
   alt?: string;
+  fadeInImage?: boolean;
   fadeToPage?: boolean;
   children?: ReactNode;
 }) {
@@ -31,7 +33,12 @@ export default function SecondaryPageHeader({
         )}
       >
         {imgSrc && (
-          <SecondaryPageHeaderImage key={imgSrc} src={imgSrc} alt={alt} />
+          <SecondaryPageHeaderImage
+            key={imgSrc}
+            src={imgSrc}
+            alt={alt}
+            fadeIn={fadeInImage}
+          />
         )}
       </div>
 

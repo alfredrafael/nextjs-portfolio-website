@@ -19,7 +19,7 @@ export function Experience() {
               <div className="group relative grid pb-1 sm:grid-cols-8 sm:gap-8 md:gap-4">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -inset-x-6 -inset-y-4 hidden rounded-xl border border-border bg-card opacity-0 shadow-sm transition-opacity motion-reduce:transition-none lg:block lg:group-hover:opacity-100"
+                  className="pointer-events-none absolute -inset-x-6 -inset-y-4 hidden rounded-xl border border-border bg-card opacity-0 shadow-sm transition-opacity motion-reduce:transition-none lg:block lg:group-hover:opacity-50"
                 />
                 <header className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground sm:col-span-2">
                   {exp.period}

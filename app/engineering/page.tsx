@@ -24,6 +24,7 @@ export default function EngineeringPage() {
     <main className="soft-blue-gradient">
       <SecondaryPageHeader
         imgSrc="/images/headers/engineering.webp"
+        fadeInImage={false}
         title="Software Engineering"
         subtitle={
           <>

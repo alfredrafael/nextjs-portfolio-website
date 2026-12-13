@@ -95,6 +95,7 @@ export default function WebsiteHelpPage() {
     <main className="soft-blue-gradient">
       <SecondaryPageHeader
         imgSrc="/images/headers/website-help.webp"
+        fadeInImage={false}
         title="Website Help"
         subtitle={
           <>

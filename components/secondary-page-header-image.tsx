@@ -7,17 +7,21 @@ import { cn } from "@/lib/utils";
 export function SecondaryPageHeaderImage({
   src,
   alt,
+  fadeIn,
 }: {
   src: string;
   alt: string;
+  fadeIn: boolean;
 }) {
   const [loaded, setLoaded] = useState(false);
 
   return (
     <div
       className={cn(
-        "absolute inset-0 motion-safe:transition-opacity motion-safe:duration-700 motion-safe:ease-in-out",
-        loaded ? "opacity-100" : "opacity-0 [@media(scripting:none)]:opacity-100",
+        "absolute inset-0",
+        fadeIn &&
+          "motion-safe:transition-opacity motion-safe:duration-700 motion-safe:ease-in-out",
+        fadeIn && !loaded && "opacity-0 [@media(scripting:none)]:opacity-100",
       )}
     >
       <Image
