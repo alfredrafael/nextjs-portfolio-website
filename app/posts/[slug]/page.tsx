@@ -78,10 +78,7 @@ export default async function Page({
   const category = await getCategoryById(post.categories[0]);
 
   return (
-    <Section
-      id="postContentPage"
-      className="bg-linear-to-b from-accent-foreground/5 to-background dark:from-accent-foreground/10 pt-0!"
-    >
+    <Section id="postContentPage" className="soft-blue-gradient pt-0!">
       {featuredMedia?.source_url ? (
         <SecondaryPageHeader
           title={stripHtml(post.title.rendered)}

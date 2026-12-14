@@ -295,9 +295,19 @@
 }
 
 @utility soft-blue-gradient {
-  background-image: linear-gradient(to bottom, #edf0fa, #e1e7f8 50%, #dbe3f7);
+  background-image: linear-gradient(
+    to bottom,
+    #edf0fa,
+    #e1e7f8 50%,
+    #f0f3fb
+  );
   @variant dark {
-    background-image: linear-gradient(to bottom, #151827, #1b2033 50%, #202840);
+    background-image: linear-gradient(
+      to bottom,
+      #151827,
+      #1b2033 50%,
+      #151820
+    );
   }
 }
 

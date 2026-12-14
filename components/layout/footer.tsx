@@ -8,7 +8,7 @@ import { siteConfig } from "@/site.config";
 
 export function Footer() {
   return (
-    <footer className="not-prose border-t border-border bg-linear-to-br from-[#040182]/8 via-background to-background dark:from-[#818cf8]/12">
+    <footer className="not-prose border-t border-border bg-background">
       <Container className="py-0 sm:py-0">
         <div className="flex flex-col gap-6 py-8 sm:py-10 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
