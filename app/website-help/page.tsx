@@ -118,6 +118,12 @@ export default function WebsiteHelpPage() {
           >
             What can I do for you?
           </h2>
+          <p className="mb-6 text-[#565656] dark:text-muted-foreground">
+            I offer a range of services to help you get the most out of your
+            website, from planning and design to ongoing support and tools for
+            your team.
+          </p>
+          <hr className="mb-8 md:mt-10 md:mb-12 border-t-[#848687]! dark:border-t-[#495057]!" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {services.map(
               ({ title, icon: Icon, description, details }, index) => (

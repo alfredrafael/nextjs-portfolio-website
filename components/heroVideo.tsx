@@ -79,7 +79,7 @@ export default function HeroVideo() {
             asChild
             size="lg"
             variant="outline"
-            className="border-white/50 bg-[#040182]/50 text-white hover:bg-[#040182]/75 hover:text-white"
+            className="border-white/30 bg-[#040182]/50 text-white hover:bg-[#040182]/75 hover:text-white"
           >
             <Link href="/engineering">For Recruiters</Link>
           </Button>

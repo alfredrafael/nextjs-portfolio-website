@@ -55,7 +55,7 @@ export default function EngineeringPage() {
             Hiring managers and job applications tend to ask these, so here are
             my answers.
           </p>
-          <hr className="mb-8 border-t-[#848687]! dark:border-t-[#495057]!" />
+          <hr className="mb-8 md:mt-10 md:mb-12 border-t-[#848687]! dark:border-t-[#495057]!" />
           <div className="grid gap-5 sm:grid-cols-2">
             {faqItems.map(({ icon: Icon, title, description }, index) => (
               <FadeInView
