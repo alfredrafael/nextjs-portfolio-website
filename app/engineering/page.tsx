@@ -43,7 +43,7 @@ export default function EngineeringPage() {
         </Button>
       </SecondaryPageHeader>
 
-      <Container className="py-12 sm:py-16">
+      <Container>
         <section aria-labelledby="engineering-highlights" className="mb-14">
           <h2
             id="engineering-highlights"

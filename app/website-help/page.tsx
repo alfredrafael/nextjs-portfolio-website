@@ -110,53 +110,55 @@ export default function WebsiteHelpPage() {
         <WebsiteHelpContactButton />
       </SecondaryPageHeader>
 
-      <Container className="py-12 sm:py-16">
+      <Container>
         <section aria-labelledby="website-services">
           <h2
             id="website-services"
-            className="mb-6 -mt-6 text-3xl font-medium tracking-tight"
+            className="mb-6 text-3xl font-medium tracking-tight"
           >
             What can I do for you?
           </h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {services.map(({ title, icon: Icon, description, details }, index) => (
-              <FadeInView
-                key={title}
-                as="article"
-                index={index}
-                className="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-sm sm:p-6"
-              >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-linear-to-b from-indigo-500/8 to-transparent dark:from-indigo-400/12"
-                />
-                <div className="relative flex items-center gap-3 border-b border-border/70 pb-4">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-indigo-200/80 bg-indigo-50 text-[#040182] shadow-sm dark:border-indigo-400/25 dark:bg-indigo-400/10 dark:text-indigo-300">
-                    <Icon aria-hidden="true" className="size-6" />
-                  </span>
-                  <h3 className="min-w-0 text-balance text-xl leading-snug font-semibold tracking-tight">
-                    {title}
-                  </h3>
-                </div>
-                <p className="relative mt-4 mb-5 text-base leading-relaxed text-neutral-700 dark:text-muted-foreground">
-                  {description}
-                </p>
-                <ul
-                  role="list"
-                  className="mt-auto space-y-3 rounded-xl border border-border/80 bg-muted/50 p-4 text-sm leading-relaxed"
+            {services.map(
+              ({ title, icon: Icon, description, details }, index) => (
+                <FadeInView
+                  key={title}
+                  as="article"
+                  index={index}
+                  className="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-sm sm:p-6"
                 >
-                  {details.map((detail) => (
-                    <li key={detail} className="flex gap-2.5">
-                      <Check
-                        aria-hidden="true"
-                        className="mt-1 size-3.5 shrink-0 text-[#040182] dark:text-indigo-300"
-                      />
-                      <span>{detail}</span>
-                    </li>
-                  ))}
-                </ul>
-              </FadeInView>
-            ))}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-linear-to-b from-indigo-500/8 to-transparent dark:from-indigo-400/12"
+                  />
+                  <div className="relative flex items-center gap-3 border-b border-border/70 pb-4">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-indigo-200/80 bg-indigo-50 text-[#040182] shadow-sm dark:border-indigo-400/25 dark:bg-indigo-400/10 dark:text-indigo-300">
+                      <Icon aria-hidden="true" className="size-6" />
+                    </span>
+                    <h3 className="min-w-0 text-balance text-xl leading-snug font-semibold tracking-tight">
+                      {title}
+                    </h3>
+                  </div>
+                  <p className="relative mt-4 mb-5 text-base leading-relaxed text-neutral-700 dark:text-muted-foreground">
+                    {description}
+                  </p>
+                  <ul
+                    role="list"
+                    className="mt-auto space-y-3 rounded-xl border border-border/80 bg-muted/50 p-4 text-sm leading-relaxed"
+                  >
+                    {details.map((detail) => (
+                      <li key={detail} className="flex gap-2.5">
+                        <Check
+                          aria-hidden="true"
+                          className="mt-1 size-3.5 shrink-0 text-[#040182] dark:text-indigo-300"
+                        />
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </FadeInView>
+              ),
+            )}
           </div>
         </section>
 
