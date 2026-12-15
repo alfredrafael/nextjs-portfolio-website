@@ -42,8 +42,8 @@ export const faqItems: {
     title: "What are your preferred pronouns?",
     description: (
       <>
-        <strong>Nope</strong>, normal! The way we used to talk to each other
-        back in the 90's, 2000's, and the early 2010's.
+        <strong>Normal</strong>! The way we used to talk to each other back in
+        the 90's, 2000's, and the early 2010's.
       </>
     ),
   },
